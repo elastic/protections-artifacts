@@ -4,13 +4,13 @@ rule Windows_VulnDriver_Segurazo_955f5c75 {
         id = "955f5c75-cf8f-41c6-b029-d3d778e43d6a"
         fingerprint = "5a2d7a5e785b1bec6d2e2ad9d1ebe238e20b31815294f1d595ea9963612a24cc"
         creation_date = "2026-09-09"
-        last_modified = "2026-09-28"
+        last_modified = "2026-11-10"
         description = "Segurazo kernel driver with exposed IOCTL for process termination (0x999920DF)"
         threat_name = "Windows.VulnDriver.Segurazo"
         reference_sample = "9c84c22000de947c0551c46f04a1ee6f1e8d412aa3eefeb4533d13d144dbf583"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

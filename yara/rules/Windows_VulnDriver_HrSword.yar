@@ -4,12 +4,12 @@ rule Windows_VulnDriver_HrSword_15b431ee {
         id = "15b431ee-2597-44b1-bf33-4fb4b614bb10"
         fingerprint = "7e907d2f13c11c18063c3aa74c46f06bf7aa5ca4cb79193ca985e65eac1697f1"
         creation_date = "2023-05-25"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.HrSword"
         reference_sample = "272e934cec4a84ab92b2bccb98539d73542ea9184960a2c9923d4edc667f4d4f"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

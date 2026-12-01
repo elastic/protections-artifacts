@@ -4,13 +4,13 @@ rule Windows_VulnDriver_EnCase_4387da30 {
         id = "4387da30-0ad8-448f-9989-23df2b354307"
         fingerprint = "41889615b74418ff41b28d05084809af7d9fb3bade6959fde0459924b0c5678a"
         creation_date = "2026-02-09"
-        last_modified = "2026-07-29"
+        last_modified = "2026-11-10"
         description = "Subject: Guidance Software Inc., Name: EnPortv.sys, Version: 1.56.0.0, Product Name: EnCase Driver"
         threat_name = "Windows.VulnDriver.EnCase"
         reference_sample = "3111f4d7d4fac55103453c4c8adb742def007b96b7c8ed265347df97137fbee0"
         severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

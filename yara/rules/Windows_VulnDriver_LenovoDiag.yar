@@ -4,11 +4,11 @@ rule Windows_VulnDriver_LenovoDiag_e7e5a5fc {
         id = "e7e5a5fc-e23e-4b16-acb0-c7994e44d1b1"
         fingerprint = "394994fa4f92a95952fe385a94e3e57ef1ceaaefdf6e7f819c274809433706ae"
         creation_date = "2022-11-09"
-        last_modified = "2026-07-20"
+        last_modified = "2026-11-10"
         description = "Name: LenovoDiagnosticsDriver.sys, Version: <= 1.65535.65535.65535"
         threat_name = "Windows.VulnDriver.LenovoDiag"
         reference_sample = "f05b1ee9e2f6ab704b8919d5071becbce6f9d0f9d0ba32a460c41d5272134abe"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"

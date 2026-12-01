@@ -22,3 +22,32 @@ rule Windows_Trojan_ACRStealer_f9728d76 {
         3 of them
 }
 
+rule Windows_Trojan_ACRStealer_c277e9de {
+    meta:
+        author = "Elastic Security"
+        id = "c277e9de-5e4b-4647-82c1-9c92a11f3ce3"
+        fingerprint = "dbd22f25821f72ae943da5761ffcb8d0572730e2b37afafbccb743bc75dc4818"
+        creation_date = "2026-10-30"
+        last_modified = "2026-11-09"
+        threat_name = "Windows.Trojan.ACRStealer"
+        reference_sample = "c3fcb1c93c17c6359ed914250c8184dd0b496dd80fb14644bf736cb4228f693f"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = { 69 ?? 93 A7 A4 C6 01 ?? BA 95 0A 22 27 [12] 69 ?? B7 C1 7C 51 }
+        $a2 = { 69 ?? 93 A7 A4 C6 01 ?? BA 95 0A 22 27 [14] 69 ?? B7 C1 7C 51 }
+        $a3 = { 69 ?? 93 A7 A4 C6 01 ?? BA 95 0A 22 27 [16] 69 ?? B7 C1 7C 51 }
+        $a4 = { 69 ?? 93 A7 A4 C6 BA 95 0A 22 27 89 ?? F7 E2 01 ?? 69 ?? B7 C1 7C 51 }
+        $a5 = { 69 45 ?? 93 A7 A4 C6 89 44 24 ?? 69 ?? ?? B7 C1 7C 51 }
+        $a6 = { 69 ?? 93 A7 A4 C6 BA 95 0A 22 27 89 ?? F7 E2 89 ?? 01 ?? 69 ?? B7 C1 7C 51 }
+        $a7 = { 69 ?? 93 A7 A4 C6 01 ?? E9 [18] 69 ?? B7 C1 7C 51 }
+        $b1 = { 0F A4 ?? 01 31 ?? 81 E? FF 07 FF FF 81 C? 00 01 00 00 }
+        $b2 = { 0F A4 ?? 01 31 ?? 25 FF 07 FF FF 05 00 01 00 00 }
+        $b3 = { 0F A4 ?? 01 33 ?? 81 E? FF 07 FF FF 81 C? 00 01 00 00 }
+    condition:
+        any of ($a*) and any of ($b*)
+}
+

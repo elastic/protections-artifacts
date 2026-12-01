@@ -4,10 +4,10 @@ rule Windows_VulnDriver_AsUpIO_beb325a3 {
         id = "beb325a3-50bc-435f-bb3a-c023e1cf0a45"
         fingerprint = "df15c0196a6e45d3608bf457e5954cde14cc46379c51d8373a1737d9f5810667"
         creation_date = "2024-03-11"
-        last_modified = "2026-06-25"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.AsUpIO"
         reference_sample = "b9a4e40a5d80fedd1037eaed958f9f9efed41eb01ada73d51b5dcd86e27e0cbf"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"

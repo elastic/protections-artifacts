@@ -8,7 +8,7 @@ rule Windows_VulnDriver_Mhyprot_26214176 {
         description = "Subject: miHoYo Co.,Ltd., Version: 1.0.0.0"
         threat_name = "Windows.VulnDriver.Mhyprot"
         reference_sample = "509628b6d16d2428031311d7bd2add8d5f5160e9ecc0cd909f1e82bbbb3234d6"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"

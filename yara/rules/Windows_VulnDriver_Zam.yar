@@ -25,12 +25,12 @@ rule Windows_VulnDriver_Zam_7c86d260 {
         id = "7c86d260-c571-4e99-83f9-5cd259e5c32e"
         fingerprint = "d1477b02d821893a5871c59a3c6c2c91e226daed9aa7f04a2c6f893fac05d419"
         creation_date = "2024-07-16"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.Zam"
         reference_sample = "6f55c148bb27c14408cf0f16f344abcd63539174ac855e510a42d78cfaec451c"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

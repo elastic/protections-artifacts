@@ -4,12 +4,12 @@ rule Windows_VulnDriver_CCProtect_0d3ee86f {
         id = "0d3ee86f-c15e-4f6c-ae2c-56e309b20519"
         fingerprint = "84812f5aada840c4a0ae96a5a269a48cec215927211227bd362bed7e143e37eb"
         creation_date = "2024-09-09"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.CCProtect"
         reference_sample = "5f0cfe8357bb52b45068ddbac053e32bc38e6cb5e086746f5402657b0a5cfb1c"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

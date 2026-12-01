@@ -4,11 +4,11 @@ rule Windows_VulnDriver_NeoVMDrv_56809715 {
         id = "56809715-3f45-40f2-8e8f-fbfa0fc46dc0"
         fingerprint = "e0287d50f9ad6bafc29bec73d539771c38e8a42c9ee036b27132ab7e7439d3fe"
         creation_date = "2026-08-06"
-        last_modified = "2026-08-17"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.NeoVMDrv"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

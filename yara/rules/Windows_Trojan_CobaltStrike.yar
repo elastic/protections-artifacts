@@ -1075,3 +1075,28 @@ rule Windows_Trojan_CobaltStrike_7f8da98a {
         all of them
 }
 
+rule Windows_Trojan_CobaltStrike_bbe53438 {
+    meta:
+        author = "Elastic Security"
+        id = "bbe53438-37f7-48ef-a254-216cba180feb"
+        fingerprint = "080ad1d91219c716d12871ac1938825a0fe8bf3343066bb56f16e3472b25d902"
+        creation_date = "2026-03-16"
+        last_modified = "2026-11-02"
+        threat_name = "Windows.Trojan.CobaltStrike"
+        reference_sample = "24b4998babca04067c5df76dfcf32a2da053cd835074b586a45ff2303df2a56e"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = { 4C 8D 5C 24 50 49 8B 5B 20 49 ?? ?? ?? ?? ?? ?? 30 49 8B E3 41 5F 41 5E 5F C3 CC 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 50 83 3D 01 4D 03 00 00 41 8B D9 49 8B F8 48 8B F2 48 }
+        $a2 = { 48 8B 5C 24 40 48 83 C4 30 5F ?? ?? ?? ?? ?? ?? 5C 24 08 57 48 83 EC 20 48 8B D9 BF 11 00 00 00 8B CF E8 EB 3D FF FF 85 C0 74 27 45 33 C9 45 33 C0 48 8B D3 33 C9 E8 33 40 FF FF 48 8B 0D D4 57 }
+        $a3 = { 85 C0 74 0A 48 8B CB E8 AD E7 ?? ?? ?? ?? ?? ?? C3 48 8B 5C 24 40 48 8B 6C 24 48 48 8B 74 24 50 48 8B 7C 24 58 48 83 C4 30 41 5E C3 CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 83 3D 4D }
+        $a4 = { 59 59 8B 4C 24 10 8B D6 E8 E9 ?? ?? ?? ?? ?? ?? 70 8D 8C 24 70 02 00 00 E8 63 01 00 00 8B 44 24 10 B9 00 10 00 00 8B 58 28 03 DE 66 85 48 16 74 05 8B 58 70 03 DE 85 FF 74 16 8D 44 24 70 8B CF }
+        $a5 = { 48 8B F0 48 83 F8 FF 75 07 33 ?? ?? ?? ?? ?? ?? 48 89 5C 24 40 48 8D 84 24 50 06 00 00 48 89 5C 24 38 45 33 C9 48 89 44 24 30 45 33 C0 48 8D 44 24 50 C7 44 24 28 F0 05 00 00 BA 7F 74 04 40 48 }
+        $a6 = { 8B 4D F8 8B 5E 10 8B 3E 03 D9 ?? ?? ?? ?? ?? ?? 3B 00 74 76 8B 75 F4 85 FF 74 28 8B 17 85 D2 79 22 8B 40 3C 8B 4D FC 8B 44 08 78 03 C1 0F B7 CA 2B 48 10 8B 40 1C 8D 04 88 8B 4D FC 8B 04 08 03 }
+    condition:
+        any of them
+}
+

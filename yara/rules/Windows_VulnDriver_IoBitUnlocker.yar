@@ -4,7 +4,7 @@ rule Windows_VulnDriver_IoBitUnlocker_defb90fd {
         id = "defb90fd-d2ac-4168-b248-f698b590a63f"
         fingerprint = "a2015ef9d0f3f5de47cd5c9a64953aef7a860d5cbd7e176df601c67c89294e4f"
         creation_date = "2023-07-25"
-        last_modified = "2023-07-25"
+        last_modified = "2026-11-10"
         description = "Name: IObitUnlocker.sys, Version: 1.0.X.Y to 1.3.X.Y"
         threat_name = "Windows.VulnDriver.IoBitUnlocker"
         reference = "https://theevilbit.github.io/posts/iobit_unlocker_lpe/"

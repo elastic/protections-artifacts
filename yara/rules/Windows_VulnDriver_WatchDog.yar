@@ -4,12 +4,12 @@ rule Windows_VulnDriver_WatchDog_879e37e1 {
         id = "879e37e1-813f-4778-9dce-c5317f57e288"
         fingerprint = "8ff917baccb5fb6fbc0e6da9172609a9da38d558780f5fe9acf61da3d81066a7"
         creation_date = "2025-09-02"
-        last_modified = "2026-07-29"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.WatchDog"
         reference_sample = "5af1dae21425dda8311a2044209c308525135e1733eeff5dd20649946c6e054c"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

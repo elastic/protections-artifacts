@@ -4,12 +4,12 @@ rule Windows_VulnDriver_TrueSight_7429ac81 {
         id = "7429ac81-04d5-4946-9fff-abe7be98fc4d"
         fingerprint = "775137e1f402f347504377eb86aa95a522e50237fa3b09db4f11def2af24b609"
         creation_date = "2024-06-21"
-        last_modified = "2024-09-09"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.TrueSight"
         reference_sample = "bfc2ef3b404294fe2fa05a8b71c7f786b58519175b7202a69fe30f45e607ff1c"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

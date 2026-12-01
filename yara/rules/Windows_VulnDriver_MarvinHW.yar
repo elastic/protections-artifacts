@@ -8,7 +8,7 @@ rule Windows_VulnDriver_MarvinHW_37326842 {
         description = "Subject: Marvin Test Solutions, Inc., Name: HW.sys, Version: 4.9.8.0"
         threat_name = "Windows.VulnDriver.MarvinHW"
         reference_sample = "6a4875ae86131a594019dec4abd46ac6ba47e57a88287b814d07d929858fe3e5"
-        severity = 100
+        severity = 50
         arch_context = "x86"
         scan_context = "file"
         license = "Elastic License v2"

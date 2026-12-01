@@ -4,12 +4,12 @@ rule Windows_VulnDriver_ThreatFire_cbe7ac92 {
         id = "cbe7ac92-062e-4781-b46b-71eb5096ca6b"
         fingerprint = "db3932950c8db0b145b0995fa90753ddded4ce1c89f891dce9b0e51a95157dc8"
         creation_date = "2024-08-19"
-        last_modified = "2024-09-30"
+        last_modified = "2026-11-10"
         threat_name = "Windows.VulnDriver.ThreatFire"
         reference_sample = "1c1a4ca2cbac9fe5954763a20aeb82da9b10d028824f42fff071503dcbe15856"
-        severity = 100
+        severity = 50
         arch_context = "x86"
-        scan_context = "file, memory"
+        scan_context = "file"
         license = "Elastic License v2"
         os = "windows"
     strings:

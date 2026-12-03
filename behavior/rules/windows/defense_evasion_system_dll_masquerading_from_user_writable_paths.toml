@@ -9,7 +9,7 @@ id = "3498de3a-dbf6-4678-be96-588711a5febd"
 license = "Elastic License v2"
 name = "System DLL Masquerading from User Writable Paths"
 os_list = ["windows"]
-version = "1.0.1"
+version = "1.0.2"
 
 query = '''
 library where
@@ -37,6 +37,14 @@ library where
     process.code_signature.subject_name : "Microsoft Windows" and
     process.code_signature.trusted == true and
     dll.path : "C:\\$WINDOWS.~BT\\*"
+  ) and
+
+  /* Git for Windows bundles zlib1.dll alongside its signed executables */
+  not (
+    dll.name : "zlib1.dll" and
+    process.code_signature.subject_name : "Johannes Schindelin" and
+    process.code_signature.trusted == true and
+    dll.path : "C:\\Users\\*\\AppData\\Local\\Programs\\Git\\*"
   ) and
 
   not dll.name : (

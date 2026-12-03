@@ -12,7 +12,7 @@ reference = [
     "https://www.oracle.com/security-alerts/alert-cve-2025-61882.html",
     "https://www.crowdstrike.com/en-us/blog/crowdstrike-identifies-campaign-targeting-oracle-e-business-suite-zero-day-CVE-2025-61882/",
 ]
-version = "1.0.10"
+version = "1.0.11"
 
 query = '''
 sequence with maxspan=1m 
@@ -54,7 +54,16 @@ sequence with maxspan=1m
        "/home/*/BurpSuitePro/jre/bin/java", "/opt/Tanium/TaniumClient/extensions/comply/jre/bin/java",
        "/opt/oracle/dcs/java/dcs-agent/*/bin/java"
      ) or
-     process.parent.args == "/usr/share/jenkins/agent.jar"
+     process.parent.args == "/usr/share/jenkins/agent.jar" or
+     (
+       process.executable == "/usr/bin/bash" and
+       process.command_line like "/bin/sh -c git ls-remote --heads https://*" and
+       process.parent.executable like (
+         "/opt/sonatype/nexus-iq-server/bin/java",
+         "/run/containerd/io.containerd.runtime.v2.task/k8s.io/*/rootfs/opt/sonatype/nexus-iq-server/bin/java"
+       ) and
+       process.parent.command_line like "*com.sonatype.insight.brain.spring.InsightBrainSpringApplication server*"
+     )
    )] by process.parent.entity_id
 '''
 

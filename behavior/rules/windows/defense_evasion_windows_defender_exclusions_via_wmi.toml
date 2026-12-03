@@ -10,7 +10,7 @@ os_list = ["windows"]
 reference = [
     "https://docs.microsoft.com/en-us/powershell/module/defender/add-mppreference?view=windowsserver2019-ps",
 ]
-version = "1.0.10"
+version = "1.0.11"
 
 query = '''
 api where
@@ -34,7 +34,8 @@ api where
           "?:\\ProgramData\\chocolatey\\lib\\dbeaver\\tools\\dbeaver-ce-*", 
           "?:\\Windows\\System32\\DriverStore\\FileRepository\\*\\DCHUService.exe", 
           "?:\\Program Files (x86)\\XOS Technologies\\Thunder\\ThunderPowerUserSetupUtility.exe",
-          "?:\\Program Files (x86)\\RXM\\Player\\bin\\26.4.28.4537\\RXMusic.Helper.App.exe"
+          "?:\\Program Files (x86)\\RXM\\Player\\bin\\26.4.28.4537\\RXMusic.Helper.App.exe",
+          "?:\\Program Files (x86)\\baramundi\\BMA\\BDSRun.exe"
         ) and
   not (process.code_signature.subject_name in ("Censornet Limited",  "JetBrains s.r.o.") and process.code_signature.trusted == true) and
   not (process.executable : "?:\\Program Files\\AppsAnywhere\\AppsAnywhere\\AppsAnywhereUpdaterService.exe" and

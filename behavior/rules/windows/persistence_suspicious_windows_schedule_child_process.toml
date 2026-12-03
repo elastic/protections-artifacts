@@ -7,7 +7,7 @@ id = "eb04896b-935f-4d12-b2ad-579db82e1f42"
 license = "Elastic License v2"
 name = "Suspicious Windows Schedule Child Process"
 os_list = ["windows"]
-version = "1.0.41"
+version = "1.0.42"
 
 query = '''
 process where event.action == "start" and
@@ -107,7 +107,14 @@ process where event.action == "start" and
 
   /* WorldSynergy Command Center RMM agent — unsigned, rotating hashes, vendor-specific path */
   not (process.pe.original_file_name == "CommandCenterLauncher.exe" and
-       process.executable : "?:\\ProgramData\\CommandCenterAgent\\CommandCenterLauncher.exe")
+       process.executable : "?:\\ProgramData\\CommandCenterAgent\\CommandCenterLauncher.exe") and
+
+  /* EPISoftware EpiBrowser scheduled update — cmd.exe launching node.exe for auto-update */
+  not (process.name : "cmd.exe" and
+       process.args : "?:\\Users\\*\\AppData\\Local\\EPISoftware\\EpiBrowser\\*") and
+
+  /* unsigned, rotating hashes, vendor-specific path */
+  not (process.pe.original_file_name == "worker-native.exe" and process.executable : "?:\\ProgramData\\*\\worker-native.exe")
 '''
 
 min_endpoint_version = "8.4.0"

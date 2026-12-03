@@ -8,7 +8,7 @@ license = "Elastic License v2"
 name = "Tainted Kernel Object Created and Immediately Loaded"
 os_list = ["linux"]
 reference = ["https://www.elastic.co/security-labs/continuation-on-persistence-mechanisms"]
-version = "1.0.4"
+version = "1.0.5"
 
 query = '''
 sequence with maxspan=30s
@@ -20,10 +20,11 @@ sequence with maxspan=30s
        not (
          process.entry_leader.executable == "/opt/ds_agent/ds_agent" or
          process.session_leader.executable == "/opt/ds_agent/ds_am" or
+         (process.executable : "/usr/bin/kmod" and process.Ext.load_module.name like "nvidia*") or
          (
            process.name like "python*" and
            process.args == "kcarectl.__main__" and
-           process.args in ("--auto-update", "--smart-update")
+           process.args in ("--auto-update", "--smart-update", "--update")
          )
        )
      )
@@ -43,10 +44,11 @@ sequence with maxspan=30s
        not (
          process.entry_leader.executable == "/opt/ds_agent/ds_agent" or
          process.session_leader.executable == "/opt/ds_agent/ds_am" or
+         (process.executable : "/usr/bin/kmod" and process.Ext.load_module.name like "nvidia*") or
          (
            process.name like "python*" and
            process.args == "kcarectl.__main__" and
-           process.args in ("--auto-update", "--smart-update")
+           process.args in ("--auto-update", "--smart-update", "--update")
          )
        )
      )

@@ -8,13 +8,17 @@ license = "Elastic License v2"
 name = "Binary Proxy Execution via Windows OpenSSH"
 os_list = ["windows"]
 reference = ["https://lolbas-project.github.io/lolbas/Binaries/Ssh/"]
-version = "1.0.7"
+version = "1.0.8"
 
 query = '''
 process where event.action == "start" and
 (
  (process.parent.executable : ("?:\\windows\\system32\\OpenSSH\\ssh.exe", "C:\\Windows\\System32\\OpenSSH\\sftp.exe") and
- process.parent.args == "-o" and process.parent.command_line : ("*ProxyCommand=*", "*LocalCommand=*") and
+ process.parent.args == "-o" and
+ (
+  (process.parent.command_line : "*ProxyCommand=*" and not process.parent.command_line : "*ProxyCommand=none*") or
+  (process.parent.command_line : "*LocalCommand=*" and not process.parent.command_line : "*PermitLocalCommand=no*")
+ ) and
  not process.executable : ("?:\\Windows\\system32\\conhost.exe", "?:\\Program Files\\Amazon\\AWSCLIV2\\aws.exe", "C:\\Windows\\System32\\OpenSSH\\ssh.exe")) or
 
  (process.executable : ("?:\\windows\\system32\\OpenSSH\\ssh.exe", "C:\\Windows\\System32\\OpenSSH\\sftp.exe") and

@@ -9,7 +9,7 @@ license = "Elastic License v2"
 name = "Suspicious Remote Javascript Evaluation via Nodejs"
 os_list = ["macos"]
 reference = ["https://jp.security.ntt/insights_resources/tech_blog/en-contagious-interview-ottercookie/"]
-version = "1.0.9"
+version = "1.0.10"
 
 query = '''
 sequence with maxspan=20s
@@ -19,7 +19,9 @@ sequence with maxspan=20s
                            "telemetry.nuxt.com", "api.fontshare.com", "fonts.gstatic.com", "fonts.googleapis.com", "yarnpkg.com",
                            "chatgpt.com", "api.business.githubcopilot.com", "generativelanguage.googleapis.com",
                            "api.deepseek.com", "api.mdintegrations.com", "consent.cookiebot.com", "www.googletagmanager.com",
-                           "codeload.github.com", "api.stripe.com", "us.i.posthog.com") or
+                           "codeload.github.com", "api.stripe.com", "us.i.posthog.com",
+                           "api.openai.com", "openrouter.ai", "api.vercel.com",
+                           "api.iconify.design") or
     destination.domain like ("telemetry*.elastic.co", "*litellm*", "bedrock-runtime.*.amazonaws.com")
   )] by process.entity_id
 [process where event.type == "start" and event.action == "exec" and process.name == "node" and

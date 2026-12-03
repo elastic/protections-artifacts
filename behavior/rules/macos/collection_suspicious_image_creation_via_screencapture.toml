@@ -7,16 +7,18 @@ id = "0701ab8c-9abc-41e1-8af7-2d937778e73f"
 license = "Elastic License v2"
 name = "Suspicious Image Creation via ScreenCapture"
 os_list = ["macos"]
-version = "1.0.11"
+version = "1.0.12"
 
 query = '''
 sequence by process.entity_id with maxspan=10s
 [process where event.type == "start" and event.action == "exec" and process.name == "screencapture" and
   not process.command_line == "screencapture --help" and
+  not process.args == "-i" and
   not process.parent.executable like ("/System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer",
                                       "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow") and
-  not (process.parent.code_signature.team_id == "2DC432GLL2" and process.parent.code_signature.trusted == true and
-       process.parent.executable like ("/Users/*/.codex/packages/*/bin/codex")) and
+  not (process.parent.code_signature.trusted == true and
+       ((process.parent.code_signature.team_id == "2DC432GLL2" and process.parent.code_signature.signing_id == "codex") or
+        (process.parent.code_signature.team_id == "Q6L2SF6YDW" and process.parent.code_signature.signing_id == "com.anthropic.claude-code"))) and
   not (process.args like ("/tmp/claude-*/*", "/private/tmp/claude-*/*") and
        descendant of [process where process.code_signature.team_id == "Q6L2SF6YDW" and process.code_signature.trusted == true]) and
   not process.Ext.effective_parent.executable like ("/System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer",
@@ -41,7 +43,10 @@ sequence by process.entity_id with maxspan=10s
                                                     "/Applications/Grok Bot.app/*",
                                                     "/Applications/T3 Code*.app/*",
                                                     "/Applications/Cortex Code.app/*",
-                                                    "/Applications/OpenCode.app/*")]
+                                                    "/Applications/OpenCode.app/*",
+                                                    "/Applications/Amp.app/*",
+                                                    "/Applications/PyCharm.app/*",
+                                                    "/Applications/PhpStorm.app/*")]
 [file where event.action == "modification" and file.path like ("/Users/Shared/*", "/tmp/*", "/private/tmp/*")]
 '''
 

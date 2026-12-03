@@ -1,0 +1,123 @@
+[rule]
+description = """
+This rule monitors for the loading of kernel modules from unusual locations. Loadable kernel modules (LKMs) are pieces
+of code that can be loaded into the kernel at runtime to extend its functionality. These are commonly abused by rootkits
+or other malicious software to hide their presence or to gain elevated privileges. These LKMs are normally loaded from
+expected locations, such as "/lib/modules" or "/usr/lib/modules".
+"""
+id = "5a291383-cb0c-41bf-a140-761073d115dc"
+license = "Elastic License v2"
+name = "Tainted Loadable Kernel Module Loaded from Unusual Location"
+os_list = ["linux"]
+reference = ["https://www.elastic.co/security-labs/continuation-on-persistence-mechanisms"]
+version = "1.0.6"
+
+query = '''
+process where event.type == "start" and event.action == "load_module" and
+process.Ext.load_module.taint_flags == "OE" and process.name in ("insmod", "kmod", "modprobe", "busybox") and
+(
+  process.working_directory like (
+    "/tmp*", "/var/tmp*", "/dev/shm*", "/run*", "/var/run*", "/home*", "/root*",
+    "/bin*", "/usr/bin*", "/usr/local/bin*", "/sbin*", "/usr/sbin*", "/usr/local/sbin*",
+    "/etc*", "/usr/lib*", "/lib*", "/opt*", "/var/www*", "/boot*", "/srv*", "/mnt*"
+  ) or
+  process.parent.working_directory like (
+    "/tmp*", "/var/tmp*", "/dev/shm*", "/run*", "/var/run*", "/home*", "/root*",
+    "/bin*", "/usr/bin*", "/usr/local/bin*", "/sbin*", "/usr/sbin*", "/usr/local/sbin*",
+    "/etc*", "/usr/lib*", "/lib*", "/opt*", "/var/www*", "/boot*", "/srv*", "/mnt*"
+  ) or
+  process.args like (
+    "/tmp/*", "/var/tmp/*", "/dev/shm/*", "/run/*", "/var/run/*", "/home/*/*", "/root/*",
+    "/var/www/*", "/boot/*", "/srv/*", "/mnt/*", "./*" 
+  )
+) and
+not (
+  process.working_directory like ("/etc/csf", "/opt/nites-install/share/*-ansible", "/usr/lib/virtualbox") or
+  process.parent.executable like ("/usr/bin/podman", "/usr/bin/cilium-agent", "/usr/bin/nvidia-modprobe", "/opt/sentinelone/bin/sentinelone-agent") or
+  process.parent.command_line in (
+    "bash /etc/init.d/vmware start", "/usr/bin/python3 -m kcarectl.__main__ --update", "/usr/bin/python3 -m kcarectl.__main__ -q --auto-update",
+    "sudo modprobe br_netfilter"
+  ) or
+  (process.parent.executable == "/usr/sbin/lvm" and process.parent.args == "lvcreate") or
+  (
+    process.executable == "/usr/bin/kmod" and
+    process.args in ("/sbin/modprobe", "modprobe", "/usr/bin/modprobe", "/usr/sbin/modprobe") and
+    process.args_count <= 2 and
+    process.working_directory like (
+      "/home*", "/root*", "/opt*", "/tmp/tmp.*", "/etc/infiniband", "/usr/lib/omnissa/viewagent/java",
+      "/tmp/inventory_scripts_*", "/run/cilium/state", "/usr/lib/virtualbox", "/mnt/fast/nobackup/*",
+      "/var/www/servers/smile-factory-backend", "/etc/modprobe.d", "/var/tmp/rackware/*", "/tmp/selfgz*",
+      "/etc/kernel", "/etc/ansible"
+    )
+  ) or
+  /* Partially covered by 7365ad8d-5aad-4720-a262-16367be025c0 */
+  process.parent.name like ("python*", "perl*") or
+  process.working_directory like "/opt/intel/oneapi/vtune/*/sepdk/src" or
+  (process.working_directory == "/usr/sbin/r1soft" and process.args == "/lib/modules/r1soft/hcpdriver.o") or
+  (process.working_directory == "/opt/metallic" and process.session_leader.name == "cvlaunchd") or
+  (process.working_directory == "/usr/local/aws-storage-gateway" and process.parent.command_line == "/bin/bash /etc/init.d/aws-gateway-sync-agent restart") or
+  (process.working_directory == "/etc/sssd/conf.d" and process.command_line == "/sbin/modprobe edd") or
+  (
+    process.executable == "/usr/bin/kmod" and
+    process.args == "insmod" and
+    process.args like "./drbd*.ko" and
+    process.parent.command_line == "/bin/bash /entry.sh" and
+    process.working_directory == "/tmp/ko"
+  ) or
+  (
+    process.parent.command_line == "/bin/sh /opt/napatech3/bin/ntload.sh" and
+    process.command_line in ("insmod /opt/napatech3/driver/nt3gd_netdev.ko", "insmod /opt/napatech3/driver/nt3gd.ko")
+  ) or
+  (process.working_directory == "/opt/ds_agent" and process.args like "/opt/ds_agent/*/*.ko") or
+  (
+    process.working_directory like ("/usr/lib/modules/*/weak-updates/lib/modules/*", "/usr/lib/modules/*/extra") and
+    process.args like "/lib/modules/*/extra/usm/*.ko"
+  ) or
+  (
+    process.executable == "/usr/bin/kmod" and
+    process.args in ("mst_pci", "mst_pciconf") and
+    process.parent.args == "/bin/mst" and
+    process.parent.args == "start"
+  )
+)
+'''
+
+min_endpoint_version = "9.5.0"
+optional_actions = []
+[[actions]]
+action = "kill_process"
+field = "process.entity_id"
+state = 0
+
+[[threat]]
+framework = "MITRE ATT&CK"
+[[threat.technique]]
+id = "T1547"
+name = "Boot or Logon Autostart Execution"
+reference = "https://attack.mitre.org/techniques/T1547/"
+[[threat.technique.subtechnique]]
+id = "T1547.006"
+name = "Kernel Modules and Extensions"
+reference = "https://attack.mitre.org/techniques/T1547/006/"
+
+
+
+[threat.tactic]
+id = "TA0003"
+name = "Persistence"
+reference = "https://attack.mitre.org/tactics/TA0003/"
+[[threat]]
+framework = "MITRE ATT&CK"
+[[threat.technique]]
+id = "T1014"
+name = "Rootkit"
+reference = "https://attack.mitre.org/techniques/T1014/"
+
+
+[threat.tactic]
+id = "TA0005"
+name = "Defense Evasion"
+reference = "https://attack.mitre.org/tactics/TA0005/"
+
+[internal]
+min_endpoint_version = "9.5.0"

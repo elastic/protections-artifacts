@@ -9,7 +9,7 @@ license = "Elastic License v2"
 name = "Curl Download Activity from npm Package Install"
 os_list = ["linux", "macos"]
 reference = ["https://www.elastic.co/blog/shai-hulud-worm-npm-supply-chain-compromise"]
-version = "1.0.1"
+version = "1.0.2"
 
 query = '''
 process where event.action == "exec" and
@@ -26,7 +26,10 @@ process where event.action == "exec" and
     process.name == "node" and
     process.command_line : ("*npx-cli.js*", "*npm-cli.js*", "*/.npm/_npx/*",  "*/npm-cache/*")] and
  not process.args like ("https://packages.microsoft.com/keys/microsoft.asc", "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/*",
-                        "https://github.com/dash0hq/*", "https://www.youtube.com/api/timedtext*", "https://raw.githubusercontent.com/laravel/pint/*")
+                        "https://github.com/dash0hq/*", "https://www.youtube.com/api/timedtext*", "https://raw.githubusercontent.com/laravel/pint/*",
+                        "https://dl.google.com/linux/*", "https://github.com/openssl/*", "https://huggingface.co/*", "https://gitlab.com/api/v4/projects/*", 
+                        "https://zlib.net/*", "https://astral.sh/uv/install.sh", "https://releases.astral.sh/*", "https://www.openssl.org/*", 
+                        "https://curl.se/download/*", "https://github.com/facebook/*", "https://www.elastic.co/*", "https://api.*.gov/ogcapi/*", "https://api.github.com/*")
 '''
 
 min_endpoint_version = "8.10.0"

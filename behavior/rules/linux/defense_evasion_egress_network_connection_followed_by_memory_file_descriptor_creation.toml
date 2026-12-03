@@ -11,14 +11,14 @@ license = "Elastic License v2"
 name = "Egress Network Connection Followed by Memory File Descriptor Creation"
 os_list = ["linux"]
 reference = ["https://man7.org/linux/man-pages/man2/memfd_create.2.html"]
-version = "1.0.5"
+version = "1.0.6"
 
 query = '''
 sequence with maxspan=10s
   [network where event.type == "start" and event.action == "connection_attempted" and (
     process.name in (
       "bash", "dash", "sh", "tcsh", "tclsh", "wish", "csh", "zsh", "ksh", "fish", "mksh",
-      "busybox", "pwsh", "deno", "bun", "base64", "rscript", "escript", "java", "javaw",
+      "busybox", "pwsh", "deno", "bun", "base64", "rscript", "escript",
       "r", "julia", "mono", "dotnet-ef", "groovy", "kotlin", "scala", "erlang",
       "ocaml", "ocamlopt", "ld.so", "ld-linux-x86-64.so.2", "awk", "gawk", "mawk", "nawk",
       "env", "timeout", "nice", "stdbuf", "setsid", "setarch", "unshare", "nsenter", "flock",
@@ -39,7 +39,7 @@ sequence with maxspan=10s
       "FF00::/8"
     ) or
     process.executable like (
-      "/usr/local/sbin/php-fpm", "/usr/local/cpanel/3rdparty/perl/*/bin/perl", "/snap/android-studio/*/jbr/bin/java",
+      "/usr/local/sbin/php-fpm", "/usr/local/cpanel/3rdparty/perl/*/bin/perl",
       "/tmp/.mount_*", "/tmp/.tmp*/node", "/usr/sbin/php-fpm*", "/tmp/vscode-komo/*/server/node"
     )
   )] by process.entity_id

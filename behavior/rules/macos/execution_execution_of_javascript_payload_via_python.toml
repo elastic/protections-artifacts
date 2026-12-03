@@ -8,7 +8,7 @@ license = "Elastic License v2"
 name = "Execution of JavaScript Payload via Python"
 os_list = ["macos"]
 reference = ["https://github.com/MythicAgents/medusa"]
-version = "1.0.12"
+version = "1.0.13"
 
 query = '''
 process where event.action == "exec" and process.name == "osascript" and
@@ -19,10 +19,13 @@ process where event.action == "exec" and process.name == "osascript" and
                                                  "/Library/Application Support/JAMF/Jamf.app/Contents/MacOS/JamfDaemon.app/Contents/MacOS/JamfDaemon", 
                                                  "/Library/Application Support/JAMF/Jamf.app/Contents/MacOS/JamfManagementService.app/Contents/MacOS/JamfManagementService") and
  not process.Ext.effective_parent.executable : ("/Applications/*/Contents/MacOS/*",
-                                                "/System/Applications/*/Contents/MacOS/*")
+                                                "/System/Applications/*/Contents/MacOS/*") and
+ not (process.parent.code_signature.trusted == true and
+      process.Ext.effective_parent.executable like ("/Users/*/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+                                                    "/Users/*/Library/Application Support/Claude/claude-code/*/claude.app/Contents/MacOS/claude"))
 '''
 
-min_endpoint_version = "8.5.0"
+min_endpoint_version = "8.8.0"
 optional_actions = []
 [[actions]]
 action = "kill_process"
@@ -53,4 +56,4 @@ name = "Execution"
 reference = "https://attack.mitre.org/tactics/TA0002/"
 
 [internal]
-min_endpoint_version = "8.5.0"
+min_endpoint_version = "8.8.0"

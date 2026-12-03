@@ -7,7 +7,7 @@ id = "7d4b0dfc-d305-4761-94f4-ab2ed221b3ee"
 license = "Elastic License v2"
 name = "Payload Execution by Web Server"
 os_list = ["linux"]
-version = "1.0.15"
+version = "1.0.16"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and process.parent.interactive == false and (
@@ -354,7 +354,12 @@ not (
   ) or
   process.parent.executable like ("/opt/uniagent/jre/bin/java", "/cvmfs/*/tools/eb/x86_64/generic/software/Python/*/bin/python*") or
   (process.parent.name == "java" and process.command_line == "/bin/sh -c lsb_release -a | grep \"Description\"") or
-  process.parent.working_directory like "/tmp/claude-*"
+  process.parent.working_directory like "/tmp/claude-*" or
+  (
+    process.parent.executable == "/usr/sbin/php-fpm8.5" and
+    process.executable == "/usr/bin/dash" and
+    process.command_line like "sh -c /usr/bin/clamdscan * 2>&1"
+  )
 )
 '''
 

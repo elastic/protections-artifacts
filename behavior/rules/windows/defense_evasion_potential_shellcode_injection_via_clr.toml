@@ -7,7 +7,7 @@ id = "1370f164-1809-4668-ad6c-dbf5bd278120"
 license = "Elastic License v2"
 name = "Potential Shellcode Injection via CLR"
 os_list = ["windows"]
-version = "1.0.13"
+version = "1.0.14"
 
 query = '''
 api where
@@ -93,7 +93,12 @@ api where
                                                       "85c074*33270000747*89c76a02e8*ff83c40484c074*",
                                                       "85c074508b45146a0168001000000500f0ffff680010000003c650ffd785c08b4510741c8b4dfc050010000003c65056e8e8e6ffff5f5eb0015b8be55dc21000",
                                                       "85c07469ff15*3d33270000*488b*98000000*488b01488b4010*",
-                                                      "41c647040183*007406ff15*488bd8*488bc3488b4d98*")) and
+                                                      "41c647040183*007406ff15*488bd8*488bc3488b4d98*", 
+                                                      "*488b842480000000410f44dd895c2444488d1cc8488bcbe8e8dfffff8b4c2450*", 
+                                                      "4885c04c8be0488944243875088d7804e96fffffff*", 
+                                                      "85c00f84bf010000418b0f8b442444458b4f08448b8424b00200004803ce488bd589442420e826e8ffff85c075058d5805eb41488b8c24980000004885c97434", 
+                                                      "85c00f84f1feffff458bbc24900000004c03fe4533f64d8d6710*", 
+                                                      "85c0750785ff7507418bfd85ff744b41bd0*", "85c00f845dffffff418b9424*", "85c0752d418bfdeb028bf84*")) and
     not (process.thread.Ext.call_stack_final_user_module.protection_provenance in ("tiptsf.dll", "mscms.dll") and 
          process.thread.Ext.call_stack_final_user_module.protection_provenance_path like "c:\\windows\\microsoft.net\\framework*\\mscorwks.dll") and 
     not process.thread.Ext.call_stack_final_user_module.protection_provenance_path like 

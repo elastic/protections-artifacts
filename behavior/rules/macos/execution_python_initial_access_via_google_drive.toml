@@ -13,12 +13,18 @@ reference = [
     "https://www.elastic.co/security-labs/dprk-code-of-conduct",
     "https://www.elastic.co/security-labs/elastic-catches-dprk-passing-out-kandykorn",
 ]
-version = "1.0.6"
+version = "1.0.7"
 
 query = '''
 sequence by process.entity_id with maxspan=15s
 [process where event.type == "start" and event.action == "exec" and process.name like~ "Python*" and
-  not process.parent.executable == "/Library/Developer/CommandLineTools/usr/bin/make"]
+  not process.parent.executable in ("/Library/Developer/CommandLineTools/usr/bin/make", "/sbin/launchd") and
+  not process.Ext.effective_parent.executable in ("/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+                                                  "/Applications/Cursor.app/Contents/MacOS/Cursor",
+                                                  "/Applications/Claude.app/Contents/MacOS/Claude",
+                                                  "/Applications/Antigravity.app/Contents/MacOS/Antigravity") and
+  not (process.Ext.effective_parent.executable like "/Users/*/Library/Application Support/Claude/claude-code/*/claude.app/Contents/MacOS/claude" and
+       process.parent.code_signature.trusted == true)]
 [network where event.type == "start" and process.name like~ "Python*" and destination.domain in ("drive.usercontent.google.com", "drive.usercontent.google.com.", "drive.google.com", "drive.google.com.", "script.google.com", "script.google.com.")]
 '''
 

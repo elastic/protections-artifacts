@@ -7,7 +7,7 @@ id = "abbb1618-6eae-459e-949d-bf628aa0abd4"
 license = "Elastic License v2"
 name = "Shellcode from Unusual Microsoft Signed Module"
 os_list = ["windows"]
-version = "1.0.7"
+version = "1.0.8"
 
 query = '''
 api where
@@ -42,7 +42,7 @@ api where
     not (process.name == "powershell.exe" and user.id == "S-1-5-18" and
          process.parent.executable : "C:\\Program Files (x86)\\Quest\\KACE\\KInventory.exe") and
 
-    not process.thread.Ext.call_stack_final_user_module.protection_provenance : ("cyvrtrap.dll", "bass.dll") and
+     process.thread.Ext.call_stack_final_user_module.protection_provenance not in~ ("cyvrtrap.dll", "bass.dll", "xtajit64se.dll") and
 
     not (process.executable : "C:\\Windows\\System32\\PrintIsolationHost.exe" and
          process.thread.Ext.call_stack_final_user_module.protection_provenance_path like "c:\\windows\\system32\\msvcr100.dll") and

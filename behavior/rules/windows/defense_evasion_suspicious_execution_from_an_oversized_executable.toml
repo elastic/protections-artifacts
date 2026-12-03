@@ -9,7 +9,7 @@ license = "Elastic License v2"
 name = "Suspicious Execution from an Oversized Executable"
 os_list = ["windows"]
 reference = ["https://attack.mitre.org/techniques/T1027/001/"]
-version = "1.0.8"
+version = "1.0.9"
 
 query = '''
 sequence with maxspan=5m
@@ -63,7 +63,14 @@ sequence with maxspan=5m
                                                    "powershell -command Get-Culture",
                                                    "powershell -Command Get-Host")) and
  not (process.name : "powershell.exe" and
-      process.command_line : "C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -NoLogo -InputFormat Text -NoExit -ExecutionPolicy Unrestricted -Command -")
+      process.command_line : "C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -NoLogo -InputFormat Text -NoExit -ExecutionPolicy Unrestricted -Command -") and
+ /* electron-builder NSIS installers checking that Get-CimInstance is available */
+ not (process.name : "powershell.exe" and
+      process.command_line :
+               ("\"?:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe\" -C \"if (Get-Command Get-CimInstance -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }\"",
+                "\"?:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -NonInteractive -C \"if (Get-Command Get-CimInstance -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }\"",
+                "\"?:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe  -C \"if (Get-Command Get-CimInstance -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }\"",
+                "\"?:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe  -NoProfile -NonInteractive -C \"if (Get-Command Get-CimInstance -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }\""))
  ] by process.parent.executable
 '''
 

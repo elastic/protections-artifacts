@@ -16,7 +16,7 @@ reference = [
     "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
     "https://docs.ray.io/en/latest/ray-security/index.html",
 ]
-version = "1.0.1"
+version = "1.0.2"
 
 query = '''
 process where event.type == "start" and event.action in ("start", "exec") and
@@ -39,7 +39,14 @@ process where event.type == "start" and event.action in ("start", "exec") and
       process.args == "-c"
     )
   ) and
-  not process.command_line in ("uname -p", "/bin/sh /sbin/ldconfig -p")
+  not (
+    process.command_line in ("uname -p", "/bin/sh /sbin/ldconfig -p") or
+    (
+      process.executable == "/usr/bin/dash" and
+      process.command_line == "/bin/sh -c cat /sys/module/amdgpu/initstate |grep live" and
+      process.parent.command_line like "*/ray/_private/workers/default_worker.py --node-ip-address=* --node-manager-port=* --object-store-name=* --raylet-name=*"
+    )
+  )
 '''
 
 min_endpoint_version = "7.16.0"

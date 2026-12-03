@@ -9,7 +9,7 @@ id = "d67ef864-5567-4675-b2eb-7dfd4443e8af"
 license = "Elastic License v2"
 name = "Recently Downloaded File Made Executable and Run"
 os_list = ["linux"]
-version = "1.0.10"
+version = "1.0.11"
 
 query = '''
 sequence with maxspan=10s
@@ -50,6 +50,11 @@ sequence with maxspan=10s
        process.parent.executable == "/tmp/sca_security.sh" and
        process.executable like "/tmp/*_security_check.sh" and
        process.working_directory == "/var/ossec"
+     ) or
+     (
+       process.executable == "/tmp/terragrunt" and
+       process.command_line == "terragrunt --version" and
+       process.parent.executable == "/usr/bin/bash"
      )
    )]
 '''

@@ -8,7 +8,7 @@ id = "b982a098-f3c6-42d7-958a-86c46f06360b"
 license = "Elastic License v2"
 name = "Payload Execution by Node.js Web Server"
 os_list = ["linux"]
-version = "1.0.8"
+version = "1.0.9"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and process.parent.interactive == false and
@@ -129,7 +129,17 @@ not (
     "*/.cursor-server/bin/linux-x64/*/node", "*/.vscode-server/*/node",
     "*/.vscode-server/cli/servers/*/server/node", "*/code-server/*/lib/node", "*/cursor-server/bin/linux-x64/*/node"
   ) or
-  (process.parent.executable like "/opt/actions-runner/_work/_tool/node/*/x64/bin/node" and process.parent.args like "/opt/actions-runner/_work/*/build/workers/processChild.js")
+  (process.parent.executable like "/opt/actions-runner/_work/_tool/node/*/x64/bin/node" and process.parent.args like "/opt/actions-runner/_work/*/build/workers/processChild.js") or
+  (
+    process.executable == "/usr/bin/busybox" and
+    process.command_line == "sh -c node -e \"try{require('./scripts/postinstall.js')}catch(e){}\"" and
+    process.parent.executable like "/opt/nvm/versions/node/*/bin/node"
+  ) or
+  (
+    process.parent.executable like "/opt/toolchains/*/node-*/bin/node" and
+    process.parent.command_line like "node /opt/toolchains/*/node-*/bin/npm install*" and
+    process.command_line == "sh -c node scripts/prebuild.js || node-gyp rebuild"
+  )
 )
 '''
 

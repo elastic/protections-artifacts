@@ -7,7 +7,7 @@ id = "720e0265-03bc-4cb7-9116-7fad5ea9cdfc"
 license = "Elastic License v2"
 name = "Network Connect API from Unbacked Memory"
 os_list = ["windows"]
-version = "1.0.18"
+version = "1.0.19"
 
 query = '''
 api where process.Ext.api.name == "connect" and process.Ext.api.summary: "*ipv4*" and
@@ -106,7 +106,38 @@ api where process.Ext.api.name == "connect" and process.Ext.api.summary: "*ipv4*
                                    "2b578ecba28f0170ce30d54b394069da0994ff21411567dc30a45b8a480fe00d",
                                    "c779c56ed1a67711518bd6216e0966bc0ec1ab8d7a236645d5861d9d55bb6278",
                                    "920ef6ece9c965246e8386fd45dd85aa799a572d810a03fdac711b0eea6640d9",
-                                   "13090ed9a4bbdb2bb1a23f5b21d89d71bbabe474b9556ba62f517e010ed700f7") and
+                                   "13090ed9a4bbdb2bb1a23f5b21d89d71bbabe474b9556ba62f517e010ed700f7",
+                                   /* 2026-11-25 tuning — .NET self-JIT / LOB app connect FPs */
+                                   "b4cef0249b5b8f3dc48583835b376e90cdfb6ce621968b3b22d5739daab7e47e",
+                                   "5b264e193b7c4d7c79f6275523bf75bf7f7ca5cb15751b5bedf3a20ce9521b19",
+                                   "9e7657ac2298a10028f0656755bdf9b56eebebdcbaae0dc637ee486b3264d95f",
+                                   "77eed862b5b482e280e89ec91dd115a962f5e127081412a5e2637246fbc7a7a1",
+                                   "28b176362359e5699a1df1bd7af85a34a7b2dd7e031223330616cf94ffa1e2f8",
+                                   "bbc50eb4381fa152adfc29056d866a110dd269ee73679cc92fff7735dee9a24b",
+                                   "3214527c7b8404c1a2dc6384635acd03b6bb8ab92135f6cb3f3aba2c84406cbe",
+                                   "28342fc5d0b1e8c2612a0b0e56e05e0653541c6f7c4f98241be323bcb564cf7e",
+                                   "c2bf9da27845070d2d086b83093851871c4b0c4d331aab7045f5bb6b89f6e4a2",
+                                   "12c667366bba8d7cf0ce2460fc3866c43be0869ff8337c53c37c632e75b1037b",
+                                   "c78557f70dec71ccd56f9658ca8a3a1e589deeb8aaca03335bb829172f2ba9ff",
+                                   "68bb95e9cf479341f708d178b31d85dee94f59ec388b0bbc0eb551fc4c740200",
+                                   "237e6cf4f2c33f82c975bd4af05ed19ef4e6e0c911145bd192331bbcd02a662d",
+                                   "dc1b37d3fb328b1845e712bbaee78ddcdb8969db04ea0f94789b7018eb69cde1",
+                                   "f32d847a62e7b06eec51d878a4d43377c8f79a949cd66daaed9819b5c055b390",
+                                   "34441fe4ddb46c2a53e4db89d01f22c0a524d217c5f2bb0e5c67b569853e36fb",
+                                   "ea4990448715df454eb4b6aa801fd8ebd3bec08eba5e9436a60d6b305ab97975",
+                                   "83c87373f8dd0e13cb540fede150feadcd0e5f593c6236aa9066dc3fc6bf8de1",
+                                   "c98516fb32497487c270337edbb054beb42eaf75b71fc397b326383abd4e3842",
+                                   "6815b818141f650fc1b05982b163db0a11711ee6e8f69f7cafb88a46627aa5fa",
+                                   "ee7c44f0b20097ce0c710d6c180322f4370c267e758a27026db06117a4a5bc4f",
+                                   "619074497d36604457c43b15b0ac27b4880ac0bd504bf7dc96522140700c8c34",
+                                   "e86ee1a6603f28e77d1de76def50ec277df80219367b800e0ec3eaf0f8663c36",
+                                   "3a5a47c43873191d3589484f3d2900bd6dac23a6c2b8c6644ce520239e6ced73",
+                                   "418e3c73133c040eeb29bc102d0f51500cdf932c772a7138a26b8d8f8c663a30",
+                                   "39923cfdad272169c217406a60214ffe9bd6c1b3bd396a3eff94b781bd8d3376",
+                                   "851f1bb9ec32c96dadc60fc73bf1ce0ab45efe125cd73e82fd1df000536a5812",
+                                   "f62de076d91d0db668266e8cf28b080a882ff5c8c8482d23b78e29dc4329397f",
+                                   "01f9ef2648788aa6845a474b6a99e6dd9d46f3b15cde2cd1580024d72051e7fd",
+                                   "6b39de2d467172e0e9c0012395975ea38241a27052736d869210444849d90246") and
 
  not _arraysearch(process.thread.Ext.call_stack, $entry, $entry.symbol_info : "Unbacked*" and
                   $entry.callsite_trailing_bytes :

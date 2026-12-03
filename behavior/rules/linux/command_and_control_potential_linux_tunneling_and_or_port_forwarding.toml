@@ -17,7 +17,7 @@ reference = [
     "https://blog.bitsadmin.com/living-off-the-foreign-land-windows-as-offensive-platform",
     "https://github.com/erebe/wstunnel",
 ]
-version = "1.0.9"
+version = "1.0.10"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and (
@@ -47,7 +47,7 @@ process where event.type == "start" and event.action == "exec" and (
     (
       process.name == "code" and process.args == "tunnel" and
       not (
-        process.args == "kill" or
+        process.args in ("kill", "login") or
         (process.executable like "/scratch/user/*/.vscode/code" and process.args == "-cli-data-dir")
       )
     ) or
@@ -108,7 +108,11 @@ not (
     "/usr/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
     "/usr/share/antigravity/resources/app/extensions/antigravity/bin/language_server_linux_x64"
   ) or
-  process.parent.executable like "/home/linuxbrew/.linuxbrew/Caskroom/codex/*/codex-x86_64-unknown-linux-musl" or
+  process.parent.executable like (
+    "/home/linuxbrew/.linuxbrew/Caskroom/codex/*/codex-x86_64-unknown-linux-musl",
+    "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+    "/home/*/.codex/packages/*/bin/codex"
+  ) or
   process.executable like ("/tmp/.mount_cursor*/ripgrep/bin/rg", "/home/*/.local/bin/code", "/home/*/.local/bin/rtk", "/home/*/.cursor-server/bin/linux-x64/*") or
   process.parent.command_line == "runc init" or
   process.args == "/usr/bin/autossh" or
@@ -124,7 +128,15 @@ not (
   ) or
   process.parent.executable like "/home/linuxbrew/.linuxbrew/Caskroom/codex/*/bin/codex" or
   process.parent.command_line like "*/home/*/.claude/*shell-snapshots/snapshot*" or
-  (process.executable == "/usr/bin/qemu-system-x86_64" and process.parent.command_line == "bash /run/entry.sh")
+  (process.executable == "/usr/bin/qemu-system-x86_64" and process.parent.command_line == "bash /run/entry.sh") or
+  (process.executable : "/usr/bin/sudo" and process.args == "proxy") or
+  (process.name == "conmon" and process.parent.executable : "/usr/bin/podman") or
+  process.parent.executable like (
+    "/home/*/.local/share/claude/versions/*",
+    "/root/.local/share/claude/versions/*",
+    "/home/*/.claude/remote/ccd-cli/*",
+    "/home/*/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude"
+  )
 )
 '''
 

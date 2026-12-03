@@ -14,7 +14,7 @@ reference = [
     "https://www.elastic.co/security-labs/threat-command/approaching-the-summit-on-persistence",
     "https://www.elastic.co/security-labs/threat-command/the-grand-finale-on-linux-persistence",
 ]
-version = "1.0.1"
+version = "1.0.2"
 
 query = '''
 sequence by process.entity_id with maxspan=10s
@@ -23,6 +23,9 @@ sequence by process.entity_id with maxspan=10s
      "/tmp/*", "/var/tmp/*", "/dev/shm/*", "/run/*", "/var/run/*", "/boot/*", "/sys/*", "*/www/html/*",
      "/lost+found/*", "/var/mail/*", "/var/www/*", "/mnt/*", "/media/*", "/proc/*/fd/*", "?memfd:*", "memfd:*",
      "*/wp-content/*", "*/wp-includes/*", "*/wp-admin/*"
+   ) and
+   not (
+     process.executable like "/proc/*/fd/*" and process.parent.executable : "/usr/lib/systemd/systemd"
    )]
   [file where event.type == "creation" and
    file.path like (

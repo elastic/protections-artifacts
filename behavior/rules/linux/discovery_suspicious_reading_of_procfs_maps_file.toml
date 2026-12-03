@@ -9,14 +9,15 @@ id = "7a9c2b27-7693-4cc8-882e-eb4f0f9bfc4f"
 license = "Elastic License v2"
 name = "Suspicious Reading of procfs Maps File"
 os_list = ["linux"]
-version = "1.0.11"
+version = "1.0.12"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and process.name in ("cat", "grep", "tail", "less", "more", "egrep", "fgrep") and
 process.args like ("/proc/*/maps", "[stack]", "[vdso]", "[heap]") and not (
   process.parent.executable like (
     "/var/lib/dpkg/tmp.ci/preinst", "/var/lib/docker/overlay2/*/bin/sqlservr", "/proc/*/bin/sqlservr",  "/opt/data/db2inst1/sqllib/bin/db2cos",
-    "/run/containerd/io.containerd.runtime.v2.task/k8s.io/*/bin/sqlservr", "/opt/mssql/bin/sqlservr", "/usr/lib/ocf/resource.d/heartbeat/Filesystem"
+    "/run/containerd/io.containerd.runtime.v2.task/k8s.io/*/bin/sqlservr", "/opt/mssql/bin/sqlservr", "/usr/lib/ocf/resource.d/heartbeat/Filesystem",
+    "/usr/local/bin/newrelic"
   ) or
   process.parent.args in (
     "/sbin/chkrootkit", "/usr/sbin/chkrootkit", "/opt/mssql/bin/handle-crash.sh", "/var/lib/dpkg/tmp.ci/preinst", "/usr/bin/checkservices",
@@ -46,13 +47,20 @@ process.args like ("/proc/*/maps", "[stack]", "[vdso]", "[heap]") and not (
   (process.parent.command_line in ("/bin/bash --norc --noprofile -m -i", "rasoat_new.sh") and process.args == "-H" and process.args == "memfd") or
   process.command_line == "grep -Eow /.*ld-.*.so /proc/self/maps" or
   process.group_leader.executable in ("/usr/local/qualys/cloud-agent/bin/qualys-cloud-agent", "/opt/traps/bin/cytool") or
-  process.entry_leader.executable == "/usr/local/qualys/cloud-agent/bin/qualys-cloud-agent" or
+  process.entry_leader.executable like (
+    "/usr/local/qualys/cloud-agent/bin/qualys-cloud-agent", "/opt/CrowdStrike/falcond*", "/usr/lib/venv-salt-minion/bin/python.original",
+    "/usr/libexec/openssh/sshd-session", "/usr/lib/openssh/sshd-session", "/usr/sbin/cron", "/opt/teleport/system/bin/teleport",
+    "/opt/saltstack/salt/bin/python*", "/usr/sbin/tailscaled", "/usr/lib/systemd/systemd"
+  ) or
+  process.session_leader.executable == "/usr/bin/sudo" or
   (
     process.parent.executable == "/bin/sh" and
     process.parent.command_line == "/bin/sh -s unix:cmd" and
     process.working_directory == "/ebsmnt/erlang/usercode"
   ) or
-  (process.name == "grep" and process.args == "-Fq" and process.args == "libtcnative" and process.args like "/proc/*/maps")
+  (process.name == "grep" and process.args == "-Fq" and process.args == "libtcnative" and process.args like "/proc/*/maps") or
+  (process.name == "grep" and process.args like ("*libjvm*", "*libgfapi*", "*libphp*", "*libcrypto*", "*deleted*", "*jemalloc*", "*mod_fcgid*", "*brotli*")) or
+  (process.name == "cat" and process.parent.args == "./uac")
 )
 '''
 
@@ -61,11 +69,6 @@ optional_actions = []
 [[actions]]
 action = "kill_process"
 field = "process.entity_id"
-state = 0
-
-[[actions]]
-action = "kill_process"
-field = "process.parent.entity_id"
 state = 0
 
 [[threat]]

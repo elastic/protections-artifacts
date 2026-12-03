@@ -12,13 +12,12 @@ reference = [
     "https://github.com/WangYihang/Reverse-Shell-Manager",
     "https://www.netsparker.com/blog/web-security/understanding-reverse-shells/",
 ]
-version = "1.0.11"
+version = "1.0.12"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and process.parent.executable != null and (
   process.name in (
-    "bash", "dash", "sh", "tcsh", "csh", "zsh", "ksh", "fish", "zmodload", "setsid", "nohup", "busybox",
-    "timeout", "chroot", "logger", "printf"
+    "bash", "dash", "sh", "tcsh", "csh", "zsh", "ksh", "fish", "mksh", "zmodload", "busybox"
   ) or
   process.name like ".*" or
   process.executable like (
@@ -49,12 +48,14 @@ not (
     "/home/*/.opencode/bin/opencode", "/home/*/bin/claude*", "/usr/bin/make", "/home/*/.local/share/cursor-agent/*", "/home/*/.grok/downloads/*",
     "*/site-packages/claude_agent_sdk/_bundled/claude", "/home/*/.codex/packages/standalone/*/bin/codex", "/scratch/*/.cursor-server/*/node", "*/.local/share/claude/versions/*",
     "*/hermes-agent/.hermes-runtime/python/*/bin/python*", "*/.hermes/hermes-agent/venv/bin/*", "*/extensions/openai.chatgpt-*/bin/*/codex", "/home/linuxbrew/.linuxbrew/Caskroom/codex/*",
-    "*/.opencode/bin/opencode*"
-  )
+    "*/.opencode/bin/opencode*", "/usr/bin/sudo", "/usr/sbin/cron", "/usr/bin/runc", "/usr/sbin/sshd", "/usr/libexec/openssh/sshd-session", "/var/lib/rancher/*/bin/runc",
+    "/usr/lib/openssh/sshd-session", "/opt/codex/node", "/usr/sbin/runc", "/home/*/.linuxbrew/Cellar/opencode/*/bin/opencode", "/home/*/.hermes/tools/*/bin/python*"
+  ) or
+   process.entry_leader.executable in ("/usr/bin/sudo", "/usr/sbin/crond", "/usr/sbin/cron", "/usr/lib/systemd/systemd", "/usr/lib/openssh/sshd-session")
 )
 '''
 
-min_endpoint_version = "7.15.0"
+min_endpoint_version = "8.6.0"
 optional_actions = []
 [[actions]]
 action = "kill_process"
@@ -97,4 +98,4 @@ name = "Command and Control"
 reference = "https://attack.mitre.org/tactics/TA0011/"
 
 [internal]
-min_endpoint_version = "7.15.0"
+min_endpoint_version = "8.6.0"

@@ -8,7 +8,7 @@ id = "ea92f6e4-6ecd-450e-94d2-b735eaf84336"
 license = "Elastic License v2"
 name = "ELF File Creation Through Suspicious Executable"
 os_list = ["linux"]
-version = "1.0.2"
+version = "1.0.3"
 
 query = '''
 sequence by process.entity_id with maxspan=10s
@@ -22,8 +22,9 @@ sequence by process.entity_id with maxspan=10s
      process.executable like (
        "/tmp/par-*", "/tmp/prowlarr_update/Prowlarr.Update", "/tmp/sonarr_update/Sonarr.Update",
        "/tmp/vmis.*/install/vmware-installer/vmis-launcher", "/tmp/tmp.*/rustup-init", "/tmp/.mount_*/installer",
-       "/tmp/octofence-agent-installer_*"
+       "/tmp/octofence-agent-installer_*", "/tmp/elastic-agent-*/elastic-agent"
      ) or
+     (process.executable like ("/tmp/CVU_*", "/tmp/*/unzip") and user.name == "oracle") or
      process.group_leader.executable like ("/usr/sap/trans/INSTALL/SWPM/sapinst", "/oracle_agent/agent13c/agent/*/perl/bin/perl") or
      process.parent.executable == "/opt/puppetlabs/puppet/bin/ruby" or
      process.session_leader.executable == "/usr/lib/cargo/bin/sudo" or
@@ -32,7 +33,7 @@ sequence by process.entity_id with maxspan=10s
   ]
   [file where event.type != "deletion" and file.Ext.header_bytes like "7f454c46*" and
    not (
-     file.path like ("/tmp/*", "/var/tmp/*", "/home/*", "/root/*") or  
+     file.path like ("/tmp/*", "/var/tmp/*", "/home/*", "/root/*", "/oracle_agent/*", "/u01/app/oracle/*") or  
      (process.executable like "/tmp/makeself*" and file.path like "/usr/lib/modules/*/kernel/drivers/video/nvidia*.ko")
    )
   ]

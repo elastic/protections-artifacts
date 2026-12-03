@@ -12,7 +12,7 @@ reference = [
     "https://man7.org/linux/man-pages/man2/ptrace.2.html",
     "https://www.akamai.com/blog/security-research/the-definitive-guide-to-linux-process-injection",
 ]
-version = "1.0.4"
+version = "1.0.5"
 
 query = '''
 sequence by process.entity_id, process.Ext.ptrace.child_pid with maxspan=1s
@@ -25,7 +25,11 @@ sequence by process.entity_id, process.Ext.ptrace.child_pid with maxspan=1s
        "/usr/imperva/ragent/bin/InjectionManager", "/usr/bin/reptyr",
        "/tmp/kalibr-official-runtime/proot-bin/usr/bin/proot"
      ) or
-     process.working_directory like "/home/*/Harbor-tmp*"
+     process.working_directory like "/home/*/Harbor-tmp*" or
+     (
+       process.executable like "/home/*/.udocker/bin/proot*" and
+       process.command_line like "*/.udocker/bin/proot* --kill-on-exit *"
+     )
    )
   ] as event0
   [process where event.type == "start" and event.action == "ptrace" and

@@ -7,7 +7,7 @@ id = "9e879677-2317-4c1d-bddb-8fa4629be810"
 license = "Elastic License v2"
 name = "Sleep Execution from Suspicious Process Path"
 os_list = ["linux"]
-version = "1.0.23"
+version = "1.0.24"
 
 query = '''
 sequence by process.parent.entity_id with maxspan=5s
@@ -27,7 +27,7 @@ sequence by process.parent.entity_id with maxspan=5s
       "/tmp/gomod-overlay/merged/golang.org/*/bin/go", "/tmp/tmp.*/amfu/bin/cinsh", "/tmp/nagent_install/nagent-ubuntu22_64/InitialValidate",
       "/tmp/arcane-install*", "/tmp/p11_keepalive.*/p11_signer", "/tmp/iperf3-extract/usr/bin/iperf3", "/tmp/ventoy-install.*/tool/x86_64/vtoycli",
       "/tmp/odindash-build", "/tmp/snap-private-tmp/snap.rootfs_*", "/tmp/CSFFC/*", "*/.vscode-server/bin/*/bin/code-server", "*/.vscode-server/code-*",
-      "/tmp/claude-*"
+      "/tmp/claude-*", "/opt/microsoft/scx/bin/tools/.scxadmin"
     ) or
     process.command_line == "runc init" or
     process.name in ("gcc", "xgcc", "nvim") or

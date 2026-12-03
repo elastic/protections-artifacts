@@ -8,7 +8,7 @@ id = "dc1cee03-4923-4c6b-b00b-8a5c323bb753"
 license = "Elastic License v2"
 name = "File Downloaded via Curl or Wget to Hidden Directory"
 os_list = ["linux"]
-version = "1.0.13"
+version = "1.0.14"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and (
@@ -19,7 +19,7 @@ process where event.type == "start" and event.action == "exec" and (
 ) and not (
   process.parent.executable in (
     "/Tools/aw_api.sh", "tools/dialyzer/run.sh", "/bin/kubectl", "/srv/kube-proxy-run", "/srv/kubelet/run",
-    "/usr/bin/makepkg"
+    "/usr/bin/makepkg", "/usr/sbin/tailscaled"
   ) or
   process.parent.executable like ("/run/containerd/*", "/tmp/.mount_vagran*/usr/bin/ruby") or
   process.parent.command_line in ("bash /usr/bin/maldet -u", "runc init") or
@@ -31,7 +31,8 @@ process where event.type == "start" and event.action == "exec" and (
     "https://release-registry.services.sentry.io/apps/sentry-cli/*package=sentry-cli",
     "https*github*astral-sh/rye/*",
     "https://github.com/codecrafters-io/*",
-    "http://127.0.0.1*", "http://localhost*"
+    "http://127.0.0.1*", "http://localhost*",
+    "https://127.0.0.1*", "https://localhost*"
   ) or
   process.working_directory like ("/tmp/wbrashear/easybuild/*", "/var/tmp/pamac-build-*")
 )

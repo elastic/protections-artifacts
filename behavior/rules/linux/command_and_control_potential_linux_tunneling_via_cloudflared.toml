@@ -13,7 +13,7 @@ reference = [
     "https://attack.mitre.org/techniques/T1572/",
     "https://www.trendmicro.com/tr_tr/research/26/c/dissecting-a-warlock-attack.html",
 ]
-version = "1.0.6"
+version = "1.0.7"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and
@@ -41,7 +41,11 @@ process where event.type == "start" and event.action == "exec" and
     process.executable == "/app/ai-test-generation/helpers/modules/cloudflared-linux-amd64" and
     process.working_directory == "/app/ai-test-generation"
   ) or
-  process.parent.executable like "*/node_modules/opencode-ai/bin/opencode*"
+  process.parent.executable like "*/node_modules/opencode-ai/bin/opencode*" or
+  (
+    process.executable in ("/usr/local/bin/cloudflared", "/usr/bin/cloudflared") and
+    process.command_line == "cloudflared tunnel --metrics 127.0.0.1:2000 ready"
+  )
 )
 '''
 

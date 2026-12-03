@@ -7,7 +7,7 @@ id = "389cd325-5e24-4188-8dd3-f9b0ee637ce9"
 license = "Elastic License v2"
 name = "Long Base64 Encoded Interpreter Command Line"
 os_list = ["windows"]
-version = "1.0.3"
+version = "1.0.4"
 
 query = '''
 process where event.type == "start" and
@@ -48,8 +48,23 @@ process where event.type == "start" and
     process.name like~ "openssl*" and
     process.command_line like~ ("*base64 -d*", "*-base64*")
   )
-) and length(process.command_line) >= 4000 and 
-not process.parent.executable : ("C:\\Users\\*\\git\\usr\\bin\\bash.exe", "C:\\Program Files\\Git\\usr\\bin\\bash.exe", "C:\\Program Files\\Git\\usr\\bin\\sh.exe")
+) and length(process.command_line) >= 4000 and
+not process.parent.executable : (
+  "C:\\Users\\*\\git\\usr\\bin\\bash.exe",
+  "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+  "C:\\Program Files\\Git\\usr\\bin\\sh.exe",
+  "?:\\Users\\*\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+  "?:\\Program Files\\Microsoft VS Code\\Code.exe",
+  "?:\\Program Files (x86)\\Microsoft VS Code\\Code.exe",
+  "?:\\Users\\*\\AppData\\Local\\Programs\\Python\\*\\python.exe",
+  "?:\\Program Files\\Python*\\python.exe",
+  "?:\\Program Files (x86)\\Python*\\python.exe",
+  "?:\\*\\.venv*\\Scripts\\python.exe",
+  "?:\\*\\Scripts\\python.exe",
+  "?:\\Program Files\\nodejs\\node.exe",
+  "?:\\Users\\*\\*\\nvm\\*\\node.exe"
+) and
+not process.parent.command_line : ("*shellIntegration*", "*[Console]::OutputEncoding*")
 '''
 
 min_endpoint_version = "7.15.0"

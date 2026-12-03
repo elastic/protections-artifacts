@@ -12,7 +12,7 @@ reference = [
     "https://www.elastic.co/security-labs/doing-time-with-the-yipphb-dropper",
     "https://www.elastic.co/security-labs/unmasking-financial-services-intrusion-ref0657",
 ]
-version = "1.0.58"
+version = "1.0.59"
 
 query = '''
 process where event.action == "start" and process.name : "powershell.exe" and process.parent.executable != null and
@@ -98,6 +98,8 @@ process where event.action == "start" and process.name : "powershell.exe" and pr
              "*CgAkAEUAcgByAG8AcgBBAGMAdABpAG8AbgBQAHIAZQBmAGUAcgBlAG4AYwBlACAAPQAgACcAUwB0AG8AcAAnAAoAWwB2AGUAcgBzAGkAbwBuAF0AJABtAGkAbgBpAG0AdQBtAFYAZQByAHMAaQBvAG4A*", 
              "powershell  -noprofile \"$_PSCommandPath = [Environment]::GetEnvironmentVariable('script_path', 'Process'); iex ((Get-Content -LiteralPath $_PSCommandPath) | out-string)\"", 
              "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -NonInteractive -Command \"Add-Type -AssemblyName System.Security;$i=[Console]::In.ReadToEnd();[Convert]::ToBase64String([Security.Cryptography.ProtectedData]::Unprotect([Convert]::FromBase64String($i),$null,'CurrentUser'))\"", 
+             /* Postman plugin for Cursor: session-start hook printing its context file as JSON */
+             "powershell  -NoProfile -NonInteractive -Command \"[Console]::OutputEncoding = [Text.UTF8Encoding]::new(); [Console]::Out.Write((@{ additional_context = (Get-Content -Raw -Encoding UTF8 -ErrorAction Stop -LiteralPath 'session-start-context.md').Replace('`postman:', '`') } | ConvertTo-Json -Compress))\"",
             "get-childitem *.xml' | foreach { rename-item $_ $_.Name.Replace(' ', '_') }") and
  not process.parent.args : "([Datetime]::ParseExact($_.InstalledOn," and
  not process.command_line : ("PowerShell*hkguTzSCb75g7sJ9ChMcmAOPpeBL9ZJy/tejnoCjT+E=*", "*.LastWriteTime.ToFileTime*", "*New-Object*Net.Mail.SmtpClien*") and

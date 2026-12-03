@@ -9,12 +9,23 @@ license = "Elastic License v2"
 name = "Potential Privilege Escalation via Busctl System Call"
 os_list = ["linux"]
 reference = ["https://github.com/sgkdev/ptrace_may_dream"]
-version = "1.0.1"
+version = "1.0.2"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and process.name == "busctl" and
 process.args == "--system" and process.args == "call" and user.id != 0 and process.parent.user.id != 0 and
-not (process.parent.executable like "/usr/bin/python3.*" and process.parent.args == "/usr/sbin/netplan" and process.parent.args == "status")
+not (
+  (
+    process.parent.executable like "/usr/bin/python3.*" and
+    process.parent.args == "/usr/sbin/netplan" and
+    process.parent.args == "status"
+  ) or
+  (
+    process.executable == "/usr/bin/busctl" and
+    process.parent.executable == "/usr/bin/node" and
+    process.command_line == "busctl --system --auto-start=no --json=short call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetNameOwner s org.freedesktop.systemd1"
+  )
+)
 '''
 
 min_endpoint_version = "8.2.0"

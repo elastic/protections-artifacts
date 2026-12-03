@@ -8,7 +8,7 @@ license = "Elastic License v2"
 name = "Linux Hidden Folder or File Execution via Python"
 os_list = ["linux"]
 reference = ["https://github.com/rapid7/metasploit-framework"]
-version = "1.0.18"
+version = "1.0.19"
 
 query = '''
 process where event.type == "start" and event.action == "exec" and
@@ -23,7 +23,7 @@ not (
   ) or
   process.args in (
     "/opt/sev-snp-measure/measure.py", "/tmp/.__preview_vite_base_fixer.py", "/tmp/.soc_models_helper.py",
-    "/opt/fortanix/enclave-os/blobs/kernel_enabled_gpu/bzImage"
+    "/opt/fortanix/enclave-os/blobs/kernel_enabled_gpu/bzImage", "/usr/bin/gssh-agent"
   ) or
   process.parent.args like "/home/*/git/roche/product-packages/common/hearst/test-submit-enclave-measurements.py" or
   (

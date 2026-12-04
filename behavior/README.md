@@ -20,20 +20,20 @@ Another example of our commitment to openness in security is our existing public
 
 | artifact             | version        | hash            |
 | -------------------- | -------------- | --------------- |
-| production-rules-linux-v1 | 1.0.130 | 34da2d477f998462d3528a61cab7c215bfd24f5a86f00e454782feeb93fc83e9 |
-| production-rules-macos-v1 | 1.0.130 | 3d28dec95dedbd3047b527a860b6be7dbee95a8a404863d43a956f51dd4ed543 |
-| production-rules-windows-v1 | 1.0.130 | 4cbf9b192d523d2669d69875f50805f92dbe58d1c9fdec4ab65fd012148c4446 |
+| production-rules-linux-v1 | 1.0.131 | 9fd7d3a36cc0912d722d955db8df46872af39d1b6440f2f795f07a0643253d40 |
+| production-rules-macos-v1 | 1.0.131 | 2b5a74ff1b3169c93e84eb661cb69eb85f214870655fd644140838ffde169dca |
+| production-rules-windows-v1 | 1.0.131 | 2b9f95771b01ebbff21466a09a90c79c17c8b1532b1f116d4d3deba83e4d7122 |
 
 ### Rules Summary per Tactic
 
-Note: New Production Rules since last version ('1.0.130', '1.0.129') by OS/MITRE Tactic.
+Note: New Production Rules since last version ('1.0.131', '1.0.130') by OS/MITRE Tactic.
 
-| Tactic         |   Windows |   Linux |   macOS |   Total by Tactic |
-|----------------|-----------|---------|---------|-------------------|
-| Execution      |         0 |       1 |       0 |                 1 |
-| Initial Access |         1 |       1 |       1 |                 3 |
-| Persistence    |         0 |       1 |       0 |                 1 |
-| Total by OS    |         1 |       3 |       1 |                 5 |
+| Tactic            |   Windows |   Linux |   macOS |   Total by Tactic |
+|-------------------|-----------|---------|---------|-------------------|
+| Credential Access |         1 |       0 |       1 |                 2 |
+| Defense Evasion   |         0 |       0 |       1 |                 1 |
+| Persistence       |         0 |       1 |       0 |                 1 |
+| Total by OS       |         1 |       1 |       2 |                 4 |
 
 Note: Latest Total Production Rules by OS/MITRE Tactic.
 
@@ -41,17 +41,17 @@ Note: Latest Total Production Rules by OS/MITRE Tactic.
 |----------------------|-----------|---------|---------|-------------------|
 | Collection           |        13 |       4 |      10 |                27 |
 | Command and Control  |        45 |      23 |      42 |               110 |
-| Credential Access    |        58 |      16 |      38 |               112 |
-| Defense Evasion      |       333 |      86 |      63 |               482 |
+| Credential Access    |        59 |      16 |      39 |               114 |
+| Defense Evasion      |       333 |      84 |      64 |               481 |
 | Discovery            |        20 |       5 |       3 |                28 |
-| Execution            |       102 |      70 |     104 |               276 |
+| Execution            |       102 |      64 |     104 |               270 |
 | Exfiltration         |         0 |       1 |       2 |                 3 |
 | Impact               |        19 |       6 |       2 |                27 |
 | Initial Access       |        68 |       7 |       8 |                83 |
 | Lateral Movement     |        10 |       2 |       1 |                13 |
-| Persistence          |        60 |      29 |      21 |               110 |
+| Persistence          |        60 |      30 |      21 |               111 |
 | Privilege Escalation |        76 |      28 |       9 |               113 |
-| Total by OS          |       804 |     277 |     303 |              1384 |
+| Total by OS          |       805 |     270 |     305 |              1380 |
 
 ### MITRE ATT&CK Coverage
 
@@ -60,7 +60,7 @@ Note: Latest Total Production Rules by OS/MITRE Tactic.
 - Catalog: 61 parent techniques (Win/Linux/macOS under 8 scorecard tactics)
 - Covered (union): 49/61 (80.33%) — production endpoint rules plus production SIEM rules with metadata.integration including "endpoint" and/or index matching logs-endpoint.events*/ logs-endpoint.alerts*
 - Techniques — endpoint-only: 1, SIEM-only: 4, both: 44
-- Rules — production endpoint: 1340, SIEM (in-scope + MITRE): 1068
+- Rules — production endpoint: 1335, SIEM (in-scope + MITRE): 1095
 
 #### Uncovered scorecard techniques (12 distinct parents; listed under each tactic where ATT&CK places them)
 

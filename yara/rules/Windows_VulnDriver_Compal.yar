@@ -48,3 +48,26 @@ rule Windows_VulnDriver_Compal_5eea874d {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Compal_5d3d01ec {
+    meta:
+        author = "Elastic Security"
+        id = "5d3d01ec-b563-4b2f-968d-203be4e2f80f"
+        fingerprint = "e95f779eeb986b4e4d745e9e1ff1e108212c3ba7b5eed738a06584081f916727"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Compal electronic ,inc, Version: <= 2.0.0.2"
+        threat_name = "Windows.VulnDriver.Compal"
+        reference_sample = "dbd83dc3643ebba6a59262b149bcb08086e655bd1ca741028586482c95b6d330"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 43 6F 6D 70 61 6C 20 65 6C 65 63 74 72 6F 6E 69 63 20 2C 69 6E 63 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x01][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x02-\x02][\x00-\x00][\x02-\x02][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "IO Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $version and $str1
+}
+

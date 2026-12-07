@@ -163,3 +163,58 @@ rule Windows_VulnDriver_Novell_6b3a456a {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
 }
 
+rule Windows_VulnDriver_Novell_8c30e89d {
+    meta:
+        author = "Elastic Security"
+        id = "8c30e89d-750b-473d-b34b-6882035ed72b"
+        fingerprint = "af66ef7b4f426270329e1584a0a7bbff8ed265c8c76174a6555712998881a56f"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Novell, Inc., Version: <= 3.1.6.0"
+        threat_name = "Windows.VulnDriver.Novell"
+        reference_sample = "003e61358878c7e49e18420ee0b4a37b51880be40929a76e529c7b3fb18e81b4"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4E 6F 76 65 6C 6C 2C 20 49 6E 63 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 6E 00 73 00 63 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x05][\x00-\x00]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x00][\x00-\x00][\x06-\x06][\x00-\x00])/
+        $str1 = "nscm.pdb"
+        $str2 = "XTCOM_Table"
+        $str3 = "Novell XTier" wide
+        $str4 = "Novell XTier Session Manager" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4
+}
+
+rule Windows_VulnDriver_Novell_0e6a2038 {
+    meta:
+        author = "Elastic Security"
+        id = "0e6a2038-c7d4-4e32-8332-a3bc430ba612"
+        fingerprint = "be2a6af9d8150f89f98be6f57162df5f86ed2a58ff4664b574dead1ee695a555"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Novell, Inc., Version: <= 3.1.11.0"
+        threat_name = "Windows.VulnDriver.Novell"
+        reference_sample = "00c02901472d74e8276743c847b8148be3799b0e3037c1dfdca21fa81ad4b922"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4E 6F 76 65 6C 6C 2C 20 49 6E 63 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 6C 00 69 00 62 00 6E 00 69 00 63 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x0a][\x00-\x00]|[\x01-\x01][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x00][\x00-\x00][\x0b-\x0b][\x00-\x00])/
+        $str1 = "nicm.pdb"
+        $str2 = "IOCTL_REQUEST_REPLY"
+        $str3 = "XTComDeregisterClassFactory"
+        $str4 = "NicmDeregisterClassFactory"
+        $str5 = "Novell XTier" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4 and $str5
+}
+

@@ -40,3 +40,25 @@ rule Windows_Trojan_LegionLoader_a00bfc62 {
         2 of them
 }
 
+rule Windows_Trojan_LegionLoader_2677874b {
+    meta:
+        author = "Elastic Security"
+        id = "2677874b-6ae3-4d8e-8770-edec8485fa3a"
+        fingerprint = "9dae82e9d5ce4e03cda095461278fed66bc90b586ae91320d5ed828d08548454"
+        creation_date = "2026-11-18"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.LegionLoader"
+        reference_sample = "dd2b63fa5b935a2fca4112e37fb57632aa80c8b0f3ac60bf16d9022f66cf7f96"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a = { 48 8B 44 24 20 83 78 10 04 75 20 48 8B 44 24 20 8B 40 08 41 B9 10 00 00 00 4C 8B 44 24 70 8B D0 48 8B 4C 24 28 }
+        $b = { 48 8B 44 24 28 48 8B 4C 24 48 8B 49 04 89 48 08 48 8B 44 24 28 48 8B 4C 24 48 8B 09 89 48 10 48 8B 44 24 28 48 8B 4C 24 48 8B 49 04 89 48 0C }
+        $c = { 48 83 EC 28 4C 8D 0D ED FF FF FF 4C 8D 05 CE FF FF FF 33 D2 33 C9 FF 15 D4 FF FF FF 33 C0 48 83 C4 28 C3 }
+    condition:
+        2 of them
+}
+

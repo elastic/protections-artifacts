@@ -76,3 +76,55 @@ rule Windows_VulnDriver_Symantec_2a989e3c {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Symantec_e7b7d0d7 {
+    meta:
+        author = "Elastic Security"
+        id = "e7b7d0d7-d94c-4db3-8f8c-5bf0c02c8ac6"
+        fingerprint = "4722d999a78e25f1c9a1bceebadb89c41e046f303a827240acbb0529916095b9"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Symantec Corporation, Version: <= 11.1.1.1200"
+        threat_name = "Windows.VulnDriver.Symantec"
+        reference_sample = "435f56a1f5bf3f89a29125b4e42396bb8d1499d20a5d4db865a35df23c41844f"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 53 79 6D 61 6E 74 65 63 20 43 6F 72 70 6F 72 61 74 69 6F 6E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 65 00 65 00 64 00 44 00 69 00 73 00 6B 00 45 00 6E 00 63 00 72 00 79 00 70 00 74 00 69 00 6F 00 6E 00 44 00 72 00 69 00 76 00 65 00 72 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0a][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x0b-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x03]|[\x00-\xaf][\x04-\x04])[\x01-\x01][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00][\xb0-\xb0][\x04-\x04][\x01-\x01][\x00-\x00])/
+        $str1 = "eedDiskEncryptionDriver.pdb"
+        $str2 = "Client for Symantec Endpoint Encryption" wide
+        $str3 = "Disk Encryption Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+
+rule Windows_VulnDriver_Symantec_7005cb21 {
+    meta:
+        author = "Elastic Security"
+        id = "7005cb21-12fa-411e-b0e4-88fc0e0377de"
+        fingerprint = "16a34e5d8cec3515cd41b5410c6f422baf0a664544d07e8cf91907b3d7019719"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Symantec Corporation, Version: <= 11.1.3.554"
+        threat_name = "Windows.VulnDriver.Symantec"
+        reference_sample = "fab797f9e498b078dbea8c05e7ddcf157db9aa902e2f7c0e89e21c1308867f16"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 53 79 6D 61 6E 74 65 63 20 43 6F 72 70 6F 72 61 74 69 6F 6E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 65 00 65 00 64 00 44 00 69 00 73 00 6B 00 45 00 6E 00 63 00 72 00 79 00 70 00 74 00 69 00 6F 00 6E 00 44 00 72 00 69 00 76 00 65 00 72 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x0a][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x0b-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x01]|[\x00-\x29][\x02-\x02])[\x03-\x03][\x00-\x00]|[\x01-\x01][\x00-\x00][\x0b-\x0b][\x00-\x00][\x2a-\x2a][\x02-\x02][\x03-\x03][\x00-\x00])/
+        $str1 = "eedDiskEncryptionDriver.pdb"
+        $str2 = "Client for Symantec Endpoint Encryption" wide
+        $str3 = "Disk Encryption Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+

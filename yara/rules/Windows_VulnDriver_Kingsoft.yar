@@ -76,3 +76,28 @@ rule Windows_VulnDriver_Kingsoft_cd63a34b {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Kingsoft_f9889f5b {
+    meta:
+        author = "Elastic Security"
+        id = "f9889f5b-e047-44a8-93ff-00c02f43df12"
+        fingerprint = "db7e58805d887d7591b4b440e35cbef7da2a8f36b6e3e7ba3a43d32af460ffd6"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Kingsoft Security Co.,Ltd, Version: <= 4.1.9.4"
+        threat_name = "Windows.VulnDriver.Kingsoft"
+        reference_sample = "0a52c9f24968ca64118f632f3d83a85032b90acf19f8bcc9ab567ca7597dacfd"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4B 69 6E 67 73 6F 66 74 20 53 65 63 75 72 69 74 79 20 43 6F 2E 2C 4C 74 64 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 62 00 6D 00 64 00 72 00 76 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x01-\x01][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x08][\x00-\x00]|[\x01-\x01][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\x03][\x00-\x00][\x09-\x09][\x00-\x00]|[\x01-\x01][\x00-\x00][\x04-\x04][\x00-\x00][\x04-\x04][\x00-\x00][\x09-\x09][\x00-\x00])/
+        $str1 = "bmdrv64.pdb"
+        $str2 = "KSafe Battery Helper Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+

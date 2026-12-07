@@ -889,3 +889,47 @@ rule Windows_Rootkit_Generic_a603e6d2 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
 }
 
+rule Windows_Rootkit_Generic_75b3942b {
+    meta:
+        author = "Elastic Security"
+        id = "75b3942b-8a03-452c-b215-2912c8a12182"
+        fingerprint = "f2bac86df8a4dda987c9971289c01b309b6eaffdd71ca920679437202d392f47"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher"
+        threat_name = "Windows.Rootkit.Generic"
+        reference_sample = "7b267455854a4353320b13306da18f9d784b8b3db2ca0912e2b62f95a791a32b"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $str1 = "MemLoaderCustomize.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
+}
+
+rule Windows_Rootkit_Generic_c80bd701 {
+    meta:
+        author = "Elastic Security"
+        id = "c80bd701-d364-472a-afae-c4105eb0cc40"
+        fingerprint = "27cb61cad291ad6d2de75f86ff3c7f5d802740fe3be93b2f02f542c7f2550ac0"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Microsoft Windows Hardware Compatibility Publisher"
+        threat_name = "Windows.Rootkit.Generic"
+        reference_sample = "81fbcacbc28001909391dbdafd9854ca997befa38dee4f2d9e8fbdbd00bc3723"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4D 69 63 72 6F 73 6F 66 74 20 57 69 6E 64 6F 77 73 20 48 61 72 64 77 61 72 65 20 43 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 50 75 62 6C 69 73 68 65 72 }
+        $str1 = "rksafe.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1
+}
+

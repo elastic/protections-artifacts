@@ -44,3 +44,26 @@ rule Windows_VulnDriver_ATSZIO_47d07464 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
 }
 
+rule Windows_VulnDriver_ATSZIO_3a74dc36 {
+    meta:
+        author = "Elastic Security"
+        id = "3a74dc36-1a3b-4308-b37a-51c93d549978"
+        fingerprint = "87c4106a3948059d6a30de666c918f00a5397053cf5a98ad1c8c45a23b5fc3aa"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: ASUSTeK COMPUTER INC."
+        threat_name = "Windows.VulnDriver.ATSZIO"
+        reference_sample = "ecb4b15a847e888d36ca4e317a5d1d8963a305cc9705896a7a6d3769697d9f2d"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 53 55 53 54 65 4B 20 43 4F 4D 50 55 54 45 52 20 49 4E 43 2E }
+        $str1 = "ATSZIO_x64.pdb"
+        $seq1 = { 48 89 BC 24 F8 00 00 00 48 8D 8C 24 B0 00 00 00 83 48 30 04 48 8B 44 24 50 48 8B 78 40 48 89 07 0F 10 44 24 60 48 C7 47 30 00 00 00 00 0F 11 47 08 FF 15 4A A0 FF FF 48 8D 57 30 48 8D 8C 24 B0 00 00 00 FF 15 F8 9E FF FF 48 89 47 28 48 85 C0 75 15 }
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $str1 and $seq1
+}
+

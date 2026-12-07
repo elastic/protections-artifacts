@@ -22,3 +22,31 @@ rule Windows_Trojan_Remus_7a39fb15 {
         2 of them
 }
 
+rule Windows_Trojan_Remus_65396083 {
+    meta:
+        author = "Elastic Security"
+        id = "65396083-d0db-44ef-b394-dfddc4d25586"
+        fingerprint = "fc12d8c9abc93d20f343200e68c7e6254959b523a5b15c2c82482e148aee8d84"
+        creation_date = "2026-11-16"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.Remus"
+        reference_sample = "364b0e2b14abd1587f699f0ca719dc774a5ae4bc9f909317c89d42e1d2cf48a3"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $a1 = { 84 1B 10 48 D3 FA F7 E2 C3 C8 3D A2 25 D6 13 74 D6 23 E3 19 69 0F 33 EA 7A 6B BE 35 2B F2 EC F8 }
+        $b1 = { 41 FF ?? 75 ?? 44 0F B7 ?? 02 48 83 C1 02 66 45 85 ?? 75 }
+        $b2 = { 65 48 8B 10 31 C0 85 C9 0F 94 C0 4C 8D 05 ?? ?? ?? ?? 41 FF 24 C0 4C 8B ?? 18 49 83 ?? 10 31 C0 }
+        $b3 = { 65 48 8B 18 31 C0 85 F6 0F 94 C0 48 8D 0D ?? ?? ?? ?? FF 24 C1 48 8B 43 18 48 83 C0 10 31 FF }
+        $b4 = { 66 31 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 41 B8 00 08 00 00 FF D0 }
+        $b5 = { 66 89 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 FF D0 }
+        $b6 = { 66 89 54 4C ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 41 B8 00 08 00 00 FF D0 }
+        $b7 = { 66 89 54 4C ?? FF 44 24 ?? 8B 4C 24 ?? 83 F9 ?? 72 ?? 48 8D 4C 24 ?? 31 D2 FF D0 }
+        $b8 = { 44 89 C0 D1 E8 41 83 E0 01 41 F7 D8 41 21 D0 41 31 C0 45 89 C1 41 D1 E9 41 83 E0 01 41 F7 D8 41 21 D0 44 89 C0 44 31 C8 44 0F B7 01 48 83 C1 02 66 45 85 C0 0F 85 ?? ?? ?? ?? F7 D0 59 C3 }
+    condition:
+        $a1 and 2 of ($b*)
+}
+

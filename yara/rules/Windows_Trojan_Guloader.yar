@@ -68,3 +68,29 @@ rule Windows_Trojan_Guloader_2f1e44c8 {
         2 of them
 }
 
+rule Windows_Trojan_Guloader_db068e6f {
+    meta:
+        author = "Elastic Security"
+        id = "db068e6f-6466-4400-9147-6cbe091af529"
+        fingerprint = "bf8532b6dc0c2bc01ebe5aee1e25ba11771b7432c69b71487543ac50da2886b5"
+        creation_date = "2026-11-17"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.Trojan.Guloader"
+        reference = "https://www.elastic.co/security-labs/getting-gooey-with-guloader-downloader"
+        reference_sample = "401085bf5e1f89e51123a954004a89aa019bbf1304d0a3131c0888e5361f06d9"
+        severity = 100
+        arch_context = "x86, arm64"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $hash_loop = { C1 E0 05 [0-4] 01 D8 0F B6 0E 01 C8 35 ?? ?? ?? ?? 46 80 3E 00 75 ?? C2 04 00 }
+        $gate32 = { 89 E0 83 C4 06 FF 28 }
+        $debug_spin = { 38 08 74 03 90 EB FD }
+        $syscall = { 49 89 CA 0F 05 }
+        $peb = { 65 48 8B 00 48 B9 }
+        $veh = { 8B 44 24 04 ?? ?? 8B 10 ?? ?? 8B 12 }
+    condition:
+        4 of them
+}
+

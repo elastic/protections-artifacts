@@ -49,3 +49,46 @@ rule Windows_VulnDriver_Libwasys_3da7c366 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Libwasys_cd6c9b68 {
+    meta:
+        author = "Elastic Security"
+        id = "cd6c9b68-7d65-4281-a064-9f817e9ad8fb"
+        fingerprint = "87fd0cd2a8c8265e56305c7d765d790b73dc5c33713dff7d5d293bee7e8d4025"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.VulnDriver.Libwasys"
+        reference_sample = "0153d1dc1828ca5a685d0c39270246069bdfae3c16aea4a7575c2fbce3adddf7"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $dispatch = { 81 F8 00 E0 00 80 0F 84 [4] 41 81 F8 04 E0 00 80 0F 84 [4] 41 81 F8 08 E0 00 80 0F 84 [4] 41 81 F8 10 E0 00 80 74 ?? 41 81 F8 14 E0 00 80 74 ?? 41 81 F8 18 E0 00 80 74 ?? 41 81 F8 1C E0 00 80 74 ?? 41 81 F8 20 E0 00 80 0F 85 }
+        $pdb = "libwasys.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $dispatch and $pdb
+}
+
+rule Windows_VulnDriver_Libwasys_49c9a18f {
+    meta:
+        author = "Elastic Security"
+        id = "49c9a18f-43ff-4094-b664-89289a046cb9"
+        fingerprint = "ccc874b99accf4c9152d810e69dd801e9afa680303dafe3d7547513acd0050db"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        threat_name = "Windows.VulnDriver.Libwasys"
+        reference_sample = "24a4dd32b633781c8c1193c9b445388ca7277799941a36ba9977b84382125e5c"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $dispatch = { 44 8B 41 18 41 81 E8 00 E0 22 00 74 ?? 41 83 E8 04 74 ?? 41 83 E8 04 74 ?? 41 83 E8 04 74 ?? 41 83 E8 04 74 ?? 41 83 F8 04 75 ?? }
+        $sddl = "D:P(A;;GA;;;BU)(A;;GA;;;LS)(A;;GA;;;SY)" wide
+        $pdb = "LibWasys.pdb" nocase
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and 2 of them
+}
+

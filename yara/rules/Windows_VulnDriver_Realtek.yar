@@ -310,3 +310,31 @@ rule Windows_VulnDriver_Realtek_483cf476 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and $original_file_name and $version and $str1 and $str2
 }
 
+rule Windows_VulnDriver_Realtek_852b2afe {
+    meta:
+        author = "Elastic Security"
+        id = "852b2afe-f11a-4a04-bd1a-38fef0cbde15"
+        fingerprint = "9e1a0a53b0fbe65ac407cba6155874c3849d5d44bf28844daebab735f687b3c6"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Realtek Semiconductor Corp., Version: <= 1.9.709.2020"
+        threat_name = "Windows.VulnDriver.Realtek"
+        reference_sample = "b205835b818d8a50903cf76936fcf8160060762725bd74a523320cfbd091c038"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 52 65 61 6C 74 65 6B 20 53 65 6D 69 63 6F 6E 64 75 63 74 6F 72 20 43 6F 72 70 2E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 72 00 74 00 6B 00 69 00 6F 00 77 00 38 00 78 00 36 00 34 00 2E 00 73 00 79 00 73 00 20 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x00][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x08][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x09-\x09][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\xff][\x00-\xff]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x01]|[\x00-\xc4][\x02-\x02])|[\x09-\x09][\x00-\x00][\x01-\x01][\x00-\x00]([\x00-\xff][\x00-\x00]|[\x00-\xff][\x01-\x06]|[\x00-\xe3][\x07-\x07])[\xc5-\xc5][\x02-\x02]|[\x09-\x09][\x00-\x00][\x01-\x01][\x00-\x00][\xe4-\xe4][\x07-\x07][\xc5-\xc5][\x02-\x02])/
+        $str1 = "rtkiow8x64.pdb"
+        $str2 = "IOCTL_PHYMEM_INFORM_FP_FW_S3S4S5"
+        $str3 = "IOCTL_PHYMEM_GETPCIULONG"
+        $str4 = "Realtek IO Driver  " wide
+        $str5 = "Realtek IO Driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3 and $str4 and $str5
+}
+

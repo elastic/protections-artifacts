@@ -198,3 +198,52 @@ rule Windows_VulnDriver_GameDriverX64_f1400efc {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
 }
 
+rule Windows_VulnDriver_GameDriverX64_3a6c93d9 {
+    meta:
+        author = "Elastic Security"
+        id = "3a6c93d9-64d1-4e57-a74c-c93fea3f808b"
+        fingerprint = "9f76faac25986e39613bc594347d8de41d8f64c8f671661500f7535f386966ef"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Name: GameDriverX64.sys, Version: <= 7.23.4.7"
+        threat_name = "Windows.VulnDriver.GameDriverX64"
+        reference_sample = "3c87403b38122201c98a4a5d5805d928823712801d80b7c40cedda72792889d8"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 47 00 61 00 6D 00 65 00 44 00 72 00 69 00 76 00 65 00 72 00 58 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x16][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\x06][\x00-\x00][\x04-\x04][\x00-\x00]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x07-\x07][\x00-\x00][\x04-\x04][\x00-\x00])/
+        $str1 = "PwrdDriver.pdb"
+        $str2 = "GameDriverX64" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $original_file_name and $version and $str1 and $str2
+}
+
+rule Windows_VulnDriver_GameDriverX64_7bff1275 {
+    meta:
+        author = "Elastic Security"
+        id = "7bff1275-0655-4e28-84cd-55b855ff49f7"
+        fingerprint = "25682f376bd6453027c08514184a41ebc4799e6c66d933ab24c0e533629bcfb5"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: GAMOTA CORPORATION, Version: <= 7.23.4.7"
+        threat_name = "Windows.VulnDriver.GameDriverX64"
+        reference_sample = "3f66353669c799b6ebfc8c7ebade0cd9ef8c47c83c24a630670054a8fd385a39"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 47 41 4D 4F 54 41 20 43 4F 52 50 4F 52 41 54 49 4F 4E }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 47 00 61 00 6D 00 65 00 44 00 72 00 69 00 76 00 65 00 72 00 58 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x06][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x16][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x00-\x06][\x00-\x00][\x04-\x04][\x00-\x00]|[\x17-\x17][\x00-\x00][\x07-\x07][\x00-\x00][\x07-\x07][\x00-\x00][\x04-\x04][\x00-\x00])/
+        $str1 = "PwrdDriver.pdb"
+        $str2 = "GameDriverX64" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+

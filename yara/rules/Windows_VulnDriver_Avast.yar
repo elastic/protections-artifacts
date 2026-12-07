@@ -363,3 +363,29 @@ rule Windows_VulnDriver_Avast_c4f8f98f {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_Avast_c0e9795a {
+    meta:
+        author = "Elastic Security"
+        id = "c0e9795a-930d-41e2-a7fd-500cc4753857"
+        fingerprint = "4f73006c86770ed80e5f4f047f67ff7e76e4c8a9c9f0cc619cb4828079219733"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: AVG Technologies USA, LLC, Version: <= 21.4.237.0"
+        threat_name = "Windows.VulnDriver.Avast"
+        reference_sample = "421cb64792a32ce79db7c8c07db4fb58bf105e58a7acf3cf1e6b5135e37795cf"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 41 56 47 20 54 65 63 68 6E 6F 6C 6F 67 69 65 73 20 55 53 41 2C 20 4C 4C 43 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 61 00 73 00 77 00 41 00 72 00 50 00 6F 00 74 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x14][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x03][\x00-\x00][\x15-\x15][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x04-\x04][\x00-\x00][\x15-\x15][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xec][\x00-\x00]|[\x04-\x04][\x00-\x00][\x15-\x15][\x00-\x00][\x00-\x00][\x00-\x00][\xed-\xed][\x00-\x00])/
+        $str1 = "aswArPot.pdb"
+        $str2 = "AVG Internet Security System " wide
+        $str3 = "AVG Anti Rootkit" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
+}
+

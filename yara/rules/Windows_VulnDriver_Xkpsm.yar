@@ -46,3 +46,27 @@ rule Windows_VulnDriver_Xkpsm_57f15dd2 {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
 }
 
+rule Windows_VulnDriver_Xkpsm_d47b3730 {
+    meta:
+        author = "Elastic Security"
+        id = "d47b3730-6621-4cdb-afdb-52bb6e85c5e1"
+        fingerprint = "f33db130286590c5460e207864df8fdffe98a02477ea2e6df519287d51641736"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Kiosk Logix LLC, Version: <= 3.0.0.1"
+        threat_name = "Windows.VulnDriver.Xkpsm"
+        reference_sample = "64dc73096dd539f81d217434c705d8277856ecb74f62c7be5d2c29045dee0a25"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 4B 69 6F 73 6B 20 4C 6F 67 69 78 20 4C 4C 43 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 78 00 6B 00 70 00 73 00 6D 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x02][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00]|[\x00-\x00][\x00-\x00][\x03-\x03][\x00-\x00][\x01-\x01][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "xkpsm.pdb"
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1
+}
+

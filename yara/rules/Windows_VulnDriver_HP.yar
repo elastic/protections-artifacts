@@ -126,3 +126,28 @@ rule Windows_VulnDriver_HP_a95d51ec {
         int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2 and $str3
 }
 
+rule Windows_VulnDriver_HP_cc3d92a8 {
+    meta:
+        author = "Elastic Security"
+        id = "cc3d92a8-107c-4334-a13a-0b34bb5798d1"
+        fingerprint = "3763f8ae59a6eb8c1d4079cab9bf78f50f74c4d02432fd0768dc8e585b49f702"
+        creation_date = "2026-10-29"
+        last_modified = "2026-12-02"
+        description = "Subject: Hewlett Packard Enterprise Company, Version: <= 4.6.0.0"
+        threat_name = "Windows.VulnDriver.HP"
+        reference_sample = "7aff3ecf106289c4d721e7613f83f817f52114c3e89891dc5b2a728b2fc26818"
+        severity = 50
+        arch_context = "x86"
+        scan_context = "file"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $subject_name = { 06 03 55 04 03 [2] 48 65 77 6C 65 74 74 20 50 61 63 6B 61 72 64 20 45 6E 74 65 72 70 72 69 73 65 20 43 6F 6D 70 61 6E 79 }
+        $original_file_name = { 4F 00 72 00 69 00 67 00 69 00 6E 00 61 00 6C 00 46 00 69 00 6C 00 65 00 6E 00 61 00 6D 00 65 00 00 00 63 00 70 00 71 00 73 00 79 00 73 00 69 00 6F 00 36 00 34 00 2E 00 73 00 79 00 73 00 00 00 }
+        $version = /V\x00S\x00_\x00V\x00E\x00R\x00S\x00I\x00O\x00N\x00_\x00I\x00N\x00F\x00O\x00\x00\x00{0,4}\xbd\x04\xef\xfe[\x00-\xff]{4}([\x00-\xff][\x00-\xff][\x00-\x03][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x00-\x05][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\xff][\x00-\xff][\x00-\xff][\x00-\xff]|[\x06-\x06][\x00-\x00][\x04-\x04][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00][\x00-\x00])/
+        $str1 = "cpqsysio64.pdb"
+        $str2 = "Physical memory driver" wide
+    condition:
+        int16(uint32(0x3C) + 0x5c) == 0x0001 and int16(uint32(0x3C) + 0x18) == 0x020b and $subject_name and $original_file_name and $version and $str1 and $str2
+}
+

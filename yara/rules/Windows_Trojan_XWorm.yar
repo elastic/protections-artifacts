@@ -69,3 +69,75 @@ rule Windows_Trojan_XWorm_7078e1c8 {
         all of them
 }
 
+rule Windows_Trojan_XWorm_0af26e5a {
+    meta:
+        author = "Elastic Security"
+        id = "0af26e5a-ca7f-44b6-97a3-d148ed23c590"
+        fingerprint = "192903e5f953040bc6ccf691868e0c43c0e57e841ee22dc42c0956864e386be9"
+        creation_date = "2026-12-16"
+        last_modified = "2026-12-28"
+        threat_name = "Windows.Trojan.XWorm"
+        reference_sample = "033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $anchor_error = "Err HWID" wide fullword
+        $anchor_plugin = "savePlugin" wide fullword
+        $protocol_chat = "Xchat" wide fullword
+        $protocol_offline = "OfflineGet" wide fullword
+        $protocol_url = "Urlhide" wide fullword
+        $protocol_uac = "UACFunc" ascii wide fullword
+    condition:
+        all of ($anchor_*) and (($protocol_chat and $protocol_offline) or ($protocol_url and $protocol_uac))
+}
+
+rule Windows_Trojan_XWorm_2eea70dd {
+    meta:
+        author = "Elastic Security"
+        id = "2eea70dd-3110-45d3-b53f-6b6dcb79aada"
+        fingerprint = "2739b1245f243512301e54df07596a7d3ef9e82969351ff3cf844f63a4dcc75c"
+        creation_date = "2026-12-16"
+        last_modified = "2026-12-28"
+        threat_name = "Windows.Trojan.XWorm"
+        reference_sample = "033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $chat = "Xchat" wide fullword
+        $offline_get = "OfflineGet" wide fullword
+        $offline_keylogger = "OfflineKeylogger" wide fullword
+        $url = "Urlhide" wide fullword
+        $uac = "UACFunc" ascii wide fullword
+    condition:
+        $chat and $url and $uac and ($offline_get or $offline_keylogger)
+}
+
+rule Windows_Trojan_XWorm_041f28c2 {
+    meta:
+        author = "Elastic Security"
+        id = "041f28c2-5683-412a-983c-1ceb9a8e1353"
+        fingerprint = "05f7ae84eb29a57e55f95ff2814c98254a7f107e55428b063f3b11ec51b60678"
+        creation_date = "2026-12-16"
+        last_modified = "2026-12-28"
+        threat_name = "Windows.Trojan.XWorm"
+        reference_sample = "033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d"
+        severity = 100
+        arch_context = "x86"
+        scan_context = "file, memory"
+        license = "Elastic License v2"
+        os = "windows"
+    strings:
+        $offline = "OfflineKeylogger Not Enabled" wide fullword
+        $plugins = "Plugins Removed!" wide fullword
+        $plugin_error = "Plugin Error!" wide fullword
+        $hwid_error = "Err HWID" wide fullword
+    condition:
+        all of them
+}
+
